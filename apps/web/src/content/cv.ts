@@ -427,8 +427,15 @@ const cvInput = {
       id: "sen-ui",
       name: "Sen UI",
       kicker: "Open source · npm",
+      title: {
+        en: "Accessible React components, checked by tests",
+        de: "Barrierefreie React-Komponenten, durch Tests geprüft",
+        vi: "Component React có accessibility, kiểm chứng bằng test",
+      },
+      caseStudy: true,
       cv: true,
       url: "https://ductmofficial.github.io/sen-ui",
+      urlLabel: "Storybook",
       repo: "https://github.com/ductmOfficial/sen-ui",
       description: {
         en: "Open-source React component library: 8 accessible components, partly built on React Aria, and a virtualized DataTable that follows the ARIA grid pattern. 137 unit tests and 46 story tests with axe, a public Storybook, and releases to npm with Changesets.",

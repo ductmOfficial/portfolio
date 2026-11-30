@@ -1,7 +1,7 @@
 {
   "source": "ci",
-  "measuredAt": "2026-11-11T14:17:08.489Z",
-  "commit": "8df9c6b",
+  "measuredAt": "2026-11-30T13:30:02.134Z",
+  "commit": "a89b8be",
   "lighthouse": [
     {
       "path": "/en",
@@ -9,8 +9,8 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 767,
-      "tbtMs": 48,
+      "lcpMs": 766,
+      "tbtMs": 62,
       "cls": 0,
       "scriptKb": 172,
       "totalKb": 368
@@ -21,8 +21,8 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 763,
-      "tbtMs": 48,
+      "lcpMs": 759,
+      "tbtMs": 17,
       "cls": 0,
       "scriptKb": 177,
       "totalKb": 373
@@ -33,8 +33,8 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 763,
-      "tbtMs": 51,
+      "lcpMs": 760,
+      "tbtMs": 18,
       "cls": 0,
       "scriptKb": 171,
       "totalKb": 360
@@ -45,8 +45,8 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 761,
-      "tbtMs": 54,
+      "lcpMs": 757,
+      "tbtMs": 19,
       "cls": 0,
       "scriptKb": 177,
       "totalKb": 415
@@ -57,8 +57,8 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 762,
-      "tbtMs": 48,
+      "lcpMs": 757,
+      "tbtMs": 18,
       "cls": 0,
       "scriptKb": 172,
       "totalKb": 369
@@ -81,8 +81,8 @@
       "passed": 20
     },
     "e2e": {
-      "total": 148,
-      "passed": 148
+      "total": 150,
+      "passed": 150
     },
     "a11y": {
       "total": 120,

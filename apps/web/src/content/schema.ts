@@ -60,6 +60,8 @@ export const ProjectSchema = z.object({
   description: TextSchema,
   metric: TextSchema.optional(),
   url: z.string().optional(),
+  /** Text of the `url` link on the case study page; defaults to "Live app". */
+  urlLabel: TextSchema.optional(),
   repo: z.string().optional(),
   stack: z.array(z.string()),
   caseStudy: z.boolean().optional(),

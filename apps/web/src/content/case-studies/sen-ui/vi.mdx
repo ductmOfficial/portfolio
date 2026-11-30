@@ -1,0 +1,66 @@
+## Vì sao làm
+
+Sen UI là thư viện component React mã nguồn mở của tôi, phát hành trên npm với tên [`@ductmofficial/sen-ui`](https://www.npmjs.com/package/@ductmofficial/sen-ui). Tôi bắt đầu từ tháng 10/2026 và phát hành bản `0.5.0` ngày 11/11/2026. Trang này và Notch đang dùng nó trên production, nên mọi thay đổi đều được thử trong ứng dụng thật trước khi phát hành.
+
+Mục tiêu được giữ hẹp có chủ đích: một nhóm nhỏ component có accessibility ngay từ đầu, với các bước kiểm tra tự động để không thể bỏ qua.
+
+Stack: React 19, TypeScript, React Aria Components, TanStack Virtual, CSS Modules, Vite ở chế độ thư viện, Storybook, Vitest và Changesets.
+
+## Bên trong có gì
+
+- **Tám component:** Button, TextField, Checkbox, Tooltip, Tabs, Dialog, Select và ComboBox. Các component tương tác dựng trên React Aria Components, phần lo thao tác bàn phím, focus và ARIA; Sen UI lo phần giao diện. Button và TextField viết bằng React thuần.
+- **Một DataTable** viết từ đầu cho danh sách lớn.
+- **Design token** (`--sen-*`) cho giao diện sáng và tối, xuất dưới dạng CSS và theme Tailwind CSS v4. Style của component nằm trong `@layer sen`, nên ứng dụng ghi đè được mà không phải tranh độ ưu tiên CSS.
+
+<Figure
+  src="/work/sen-ui/dialog.webp"
+  width={1200}
+  height={560}
+  alt="Dialog của Sen UI trên nền trang bị làm tối: tiêu đề Rename project, ô nhập Project name có giá trị Warehouse dashboard và viền focus, cùng hai nút Cancel và Save."
+  caption="Dialog giữ focus bên trong, trả focus về nút mở khi đóng, và đóng bằng phím Escape."
+/>
+
+## DataTable: bảng dùng được bằng bàn phím
+
+DataTable theo mẫu ARIA grid. Bảng chỉ có một điểm dừng Tab; phím mũi tên di chuyển giữa các ô, Home và End về hai đầu hàng, Ctrl+Home và Ctrl+End về ô đầu và ô cuối, PageUp và PageDown di chuyển theo từng màn hình. Enter hoặc Space trên tiêu đề cột đổi thứ tự sắp xếp; khi bật chọn hàng, Space chọn một hàng và Ctrl+A chọn tất cả.
+
+Chỉ các hàng đang hiển thị được render, nhờ TanStack Virtual. `aria-rowcount` và `aria-rowindex` cho công nghệ hỗ trợ biết kích thước đầy đủ của danh sách, không chỉ các hàng có trong DOM. Sắp xếp và lọc chạy ở client, hoặc ứng dụng truyền `manual` và xử lý trên server.
+
+<Figure
+  src="/work/sen-ui/datatable.webp"
+  width={1200}
+  height={560}
+  alt="DataTable của Sen UI ở giao diện sáng, phía trên có ô tìm kiếm Search orders và ô chọn Site, bên dưới là bảng đơn hàng với các cột Order, Site, Status, Lines và Due, cột nào cũng có biểu tượng sắp xếp."
+  caption="Bộ lọc là props, nên ô nhập thuộc về ứng dụng: ở đây là ô tìm kiếm và ô chọn kho."
+/>
+
+<Figure
+  src="/work/sen-ui/datatable-dark.webp"
+  width={1200}
+  height={476}
+  alt="DataTable của Sen UI ở giao diện tối, có cột checkbox để chọn hàng, sắp xếp theo Lines giảm dần, và viền focus trên một ô của cột Order."
+  caption="Giao diện tối, sắp xếp theo Lines, focus bàn phím đang ở một ô."
+/>
+
+## Accessibility là một bài test, không phải một lần review
+
+- **Mỗi story là một test.** Addon Vitest của Storybook render cả 46 story trên Chromium headless và chạy axe trên từng story. Story giao diện tối được cố định theme, nên độ tương phản được kiểm tra ở cả hai giao diện. Bất kỳ lỗi nào cũng làm pull request thất bại.
+- **137 unit test** trên jsdom, truy vấn theo role bằng Testing Library và `user-event`, để test dùng component giống người dùng bàn phím hoặc trình đọc màn hình.
+- **Test cho token** kiểm tra hai theme định nghĩa cùng một bộ màu và đạt độ tương phản WCAG AA.
+- Một lượt kiểm tra thủ công bằng VoiceOver trước bản `0.5.0`, vì kiểm tra tự động không bắt được mọi thứ.
+
+## Phát hành như một package thật
+
+Pull request nào thay đổi thư viện đều kèm một changeset. Khi merge pull request tăng phiên bản, package được phát hành lên npm qua trusted publishing (OIDC, không lưu token) kèm provenance, và `publint` kiểm tra package trong CI. Storybook được build lại và đưa lên GitHub Pages sau mỗi lần push vào `main`.
+
+Mỗi component được đo riêng từ bản build đã phát hành, nên biết trước chi phí của một lần import trước khi ứng dụng thêm vào:
+
+| Import      | Gzip     |
+| ----------- | -------- |
+| `Button`    | 0,3 kB   |
+| `TextField` | 0,6 kB   |
+| `Dialog`    | 22,9 kB  |
+| `DataTable` | 32,0 kB  |
+| Tất cả      | 101,7 kB |
+
+Xem trực tiếp: [Storybook](https://ductmofficial.github.io/sen-ui/) · [npm](https://www.npmjs.com/package/@ductmofficial/sen-ui) · [mã nguồn trên GitHub](https://github.com/ductmOfficial/sen-ui).

@@ -74,7 +74,8 @@ export default async function CaseStudyPage({ params }: Params) {
           <div className="flex flex-wrap gap-6">
             {project.url && (
               <a href={project.url} className="font-medium text-accent hover:text-ink">
-                {t.work.live} <span aria-hidden="true">↗</span>
+                {project.urlLabel ? tx(project.urlLabel, locale) : t.work.live}{" "}
+                <span aria-hidden="true">↗</span>
               </a>
             )}
             {project.repo && (

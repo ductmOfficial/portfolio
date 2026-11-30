@@ -1,0 +1,66 @@
+## Warum ich es gebaut habe
+
+Sen UI ist meine Open-Source-Komponentenbibliothek für React, veröffentlicht auf npm als [`@ductmofficial/sen-ui`](https://www.npmjs.com/package/@ductmofficial/sen-ui). Ich habe sie im Oktober 2026 begonnen und am 11. November 2026 die Version `0.5.0` veröffentlicht. Diese Website und Notch setzen sie produktiv ein, sodass jede Änderung in echten Apps erprobt wird, bevor sie erscheint.
+
+Das Ziel war bewusst eng: wenige Komponenten, die von Haus aus barrierefrei sind, mit automatisierten Prüfungen, die sich nicht überspringen lassen.
+
+Der Stack: React 19, TypeScript, React Aria Components, TanStack Virtual, CSS Modules, Vite im Library-Modus, Storybook, Vitest und Changesets.
+
+## Was drin ist
+
+- **Acht Komponenten:** Button, TextField, Checkbox, Tooltip, Tabs, Dialog, Select und ComboBox. Die interaktiven bauen auf React Aria Components auf, die Tastaturbedienung, Fokus und ARIA übernehmen; Sen UI liefert die Gestaltung. Button und TextField sind reines React.
+- **Eine DataTable**, von Grund auf für große Listen geschrieben.
+- **Design-Tokens** (`--sen-*`) für ein helles und ein dunkles Theme, als CSS und als Tailwind-CSS-v4-Theme. Die Komponentenstile liegen in `@layer sen`, sodass eine App sie ohne Kampf um Spezifität überschreiben kann.
+
+<Figure
+  src="/work/sen-ui/dialog.webp"
+  width={1200}
+  height={560}
+  alt="Dialog von Sen UI über einer abgedunkelten Seite: der Titel Rename project, ein Textfeld Project name mit dem Wert Warehouse dashboard und Fokusring sowie die Buttons Cancel und Save."
+  caption="Der Dialog hält den Fokus, gibt ihn beim Schließen an den Auslöser zurück und schließt mit Escape."
+/>
+
+## DataTable: ein Raster, das per Tastatur funktioniert
+
+Die DataTable folgt dem ARIA-Grid-Muster. Sie hat einen einzigen Tab-Stopp; Pfeiltasten wechseln zwischen Zellen, Pos1 und Ende springen an die Enden einer Zeile, Strg+Pos1 und Strg+Ende zur ersten und letzten Zelle, Bild auf und Bild ab um einen Bildschirm. Enter oder Leertaste auf einer Kopfzelle wechselt die Sortierung; mit Auswahl markiert die Leertaste eine Zeile und Strg+A alle.
+
+Gerendert werden nur die sichtbaren Zeilen, über TanStack Virtual. `aria-rowcount` und `aria-rowindex` teilen assistiven Technologien die volle Größe der Liste mit, nicht nur die Zeilen im DOM. Sortieren und Filtern laufen im Client, oder die App übergibt `manual` und erledigt beides auf dem Server.
+
+<Figure
+  src="/work/sen-ui/datatable.webp"
+  width={1200}
+  height={560}
+  alt="DataTable von Sen UI im hellen Theme mit einem Suchfeld Search orders und einer Auswahl Site über einer Auftragstabelle mit den Spalten Order, Site, Status, Lines und Due, jeweils mit Sortiersymbol."
+  caption="Filter sind Props, die Eingabefelder gehören der App: hier ein Suchfeld und eine Standortauswahl."
+/>
+
+<Figure
+  src="/work/sen-ui/datatable-dark.webp"
+  width={1200}
+  height={476}
+  alt="DataTable von Sen UI im dunklen Theme mit einer Checkbox-Spalte zur Auswahl, absteigend nach Lines sortiert, und einem Fokusring auf einer Zelle der Spalte Order."
+  caption="Das dunkle Theme, nach Lines sortiert, mit Tastaturfokus auf einer einzelnen Zelle."
+/>
+
+## Barrierefreiheit ist ein Test, kein Review
+
+- **Jede Story ist ein Test.** Das Vitest-Addon von Storybook rendert alle 46 Stories in Headless Chromium und führt auf jeder axe aus. Dunkle Stories legen das Theme fest, sodass der Kontrast in beiden geprüft wird. Jeder Verstoß lässt den Pull Request scheitern.
+- **137 Unit-Tests** in jsdom, mit Testing-Library-Abfragen nach Rolle und `user-event`, sodass die Tests die Komponenten so bedienen wie Menschen mit Tastatur oder Screenreader.
+- **Token-Tests** prüfen, dass beide Themes dieselben Farben definieren und den WCAG-AA-Kontrast erreichen.
+- Ein manueller Durchgang mit VoiceOver vor `0.5.0`, weil automatisierte Prüfungen nicht alles finden.
+
+## Ausgeliefert wie ein echtes Paket
+
+Pull Requests, die die Bibliothek ändern, bringen ein Changeset mit. Das Mergen des Versions-Pull-Requests veröffentlicht über Trusted Publishing (OIDC, ohne gespeichertes Token) mit Provenance auf npm, und `publint` prüft das Paket in der CI. Storybook wird bei jedem Push auf `main` neu gebaut und auf GitHub Pages veröffentlicht.
+
+Jede Komponente wird einzeln aus dem veröffentlichten Build gemessen, sodass die Kosten eines Imports feststehen, bevor eine App ihn hinzufügt:
+
+| Import      | Gzip     |
+| ----------- | -------- |
+| `Button`    | 0,3 kB   |
+| `TextField` | 0,6 kB   |
+| `Dialog`    | 22,9 kB  |
+| `DataTable` | 32,0 kB  |
+| Alles       | 101,7 kB |
+
+Live: [Storybook](https://ductmofficial.github.io/sen-ui/) · [npm](https://www.npmjs.com/package/@ductmofficial/sen-ui) · [Quellcode auf GitHub](https://github.com/ductmOfficial/sen-ui).

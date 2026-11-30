@@ -413,9 +413,9 @@ const cvInput = {
         vi: "Full-stack · dự án cá nhân",
       },
       title: {
-        en: "A family health records app, from schema to deploy",
-        de: "Eine App für Gesundheitsakten der Familie, vom Schema bis zum Deployment",
-        vi: "Ứng dụng sổ sức khoẻ gia đình, từ schema đến deploy",
+        en: "A child health app for families, from schema to deploy",
+        de: "Eine Kindergesundheits-App für Familien, vom Schema bis zum Deployment",
+        vi: "Ứng dụng sức khoẻ của trẻ cho gia đình, từ schema đến deploy",
       },
       caseStudy: true,
       cv: true,

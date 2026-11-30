@@ -135,14 +135,24 @@ const cvInput = {
         },
         {
           text: {
-            en: "Improved performance and maintainability: cut the entry chunk by 549 kB (180 kB gzipped) by switching ECharts to selective, tree-shaken imports on top of route-level code splitting, rewrote the in-house virtualized data table, custom-built without third-party grid libraries, around typed columns, drove the JavaScript-to-TypeScript migration (~75% of the codebase), and enforced a layered architecture with ESLint rules.",
-            de: "Performance und Wartbarkeit verbessert: Entry-Chunk um 549 kB (180 kB gzip) verkleinert durch selektive, tree-shakebare ECharts-Imports zusätzlich zum Code-Splitting auf Routenebene; die hauseigene virtualisierte Datentabelle ohne Grid-Bibliotheken von Drittanbietern rund um typisierte Spalten neu geschrieben; die Migration von JavaScript zu TypeScript vorangetrieben (~75 % der Codebasis) und eine Schichtenarchitektur mit ESLint-Regeln durchgesetzt.",
-            vi: "Cải thiện hiệu năng và khả năng bảo trì: giảm entry chunk 549 kB (180 kB gzip) nhờ chuyển ECharts sang import chọn lọc, tree-shake được, bên cạnh code splitting theo route; viết lại bảng dữ liệu ảo hoá tự xây (không dùng thư viện grid bên thứ ba) xoay quanh cột có kiểu; dẫn dắt việc chuyển JavaScript sang TypeScript (~75% codebase) và áp đặt kiến trúc phân lớp bằng quy tắc ESLint.",
+            en: "Improved performance: cut the entry chunk by 549 kB (180 kB gzipped) by switching ECharts to selective, tree-shaken imports on top of route-level code splitting, and rewrote the in-house virtualized data table, custom-built without third-party grid libraries, around typed columns.",
+            de: "Performance verbessert: Entry-Chunk um 549 kB (180 kB gzip) verkleinert durch selektive, tree-shakebare ECharts-Imports zusätzlich zum Code-Splitting auf Routenebene, und die hauseigene virtualisierte Datentabelle ohne Grid-Bibliotheken von Drittanbietern rund um typisierte Spalten neu geschrieben.",
+            vi: "Cải thiện hiệu năng: giảm entry chunk 549 kB (180 kB gzip) nhờ chuyển ECharts sang import chọn lọc, tree-shake được, bên cạnh code splitting theo route, và viết lại bảng dữ liệu ảo hoá tự xây (không dùng thư viện grid bên thứ ba) xoay quanh cột có kiểu.",
           },
         },
         {
-          status: T,
-          text: "Introduced automated testing with Vitest, Testing Library, and Playwright, enforced in CI, covering permissions, working-day calendars, token refresh, and KPI calculations ([X] tests, [X%] coverage of core logic).",
+          text: {
+            en: "Improved maintainability: drove the JavaScript-to-TypeScript migration (~75% of the codebase) and enforced a layered architecture with ESLint rules.",
+            de: "Wartbarkeit verbessert: die Migration von JavaScript zu TypeScript vorangetrieben (~75 % der Codebasis) und eine Schichtenarchitektur mit ESLint-Regeln durchgesetzt.",
+            vi: "Cải thiện khả năng bảo trì: dẫn dắt việc chuyển JavaScript sang TypeScript (~75% codebase) và áp đặt kiến trúc phân lớp bằng quy tắc ESLint.",
+          },
+        },
+        {
+          text: {
+            en: "Introduced automated testing with Vitest, Testing Library, MSW, and Playwright: 600+ unit tests with 99.6% statement coverage of core logic and 25 end-to-end tests, catching and fixing 12 real bugs, including an open redirect and a CSV injection.",
+            de: "Automatisierte Tests mit Vitest, Testing Library, MSW und Playwright eingeführt: über 600 Unit-Tests mit 99,6 % Anweisungsabdeckung der Kernlogik und 25 End-to-End-Tests; dabei 12 echte Fehler gefunden und behoben, darunter ein Open Redirect und eine CSV-Injection.",
+            vi: "Đưa kiểm thử tự động vào dự án với Vitest, Testing Library, MSW và Playwright: hơn 600 unit test, độ phủ 99,6% câu lệnh ở phần logic cốt lõi và 25 test end-to-end; tìm và sửa 12 lỗi thật, trong đó có lỗ hổng open redirect và CSV injection.",
+          },
         },
         {
           status: T,
@@ -259,9 +269,9 @@ const cvInput = {
       highlights: [
         {
           text: {
-            en: "As Technical Leader of the 10-person front-end team, set technical direction for engineers working on separate projects, shared knowledge and best practices, and helped them resolve technical issues in their projects.",
-            de: "Als Technical Leader des 10-köpfigen Frontend-Teams die technische Richtung für Entwickler in verschiedenen Projekten vorgegeben, Wissen und Best Practices geteilt und bei technischen Problemen in ihren Projekten geholfen.",
-            vi: "Với vai trò Technical Leader của team front-end 10 người, định hướng kỹ thuật cho các kỹ sư ở nhiều dự án khác nhau, chia sẻ kiến thức và best practice, hỗ trợ họ xử lý vấn đề kỹ thuật trong dự án.",
+            en: "As Technical Leader of the 10-person front-end team, set technical direction across separate projects, ran hiring interviews, established the code review process, estimated project timelines, and mentored 2 developers from junior to mid-level.",
+            de: "Als Technical Leader des 10-köpfigen Frontend-Teams die technische Richtung über mehrere Projekte vorgegeben, Bewerbungsgespräche geführt, den Code-Review-Prozess etabliert, Projektzeitpläne geschätzt und zwei Entwickler vom Junior- zum Mid-Level begleitet.",
+            vi: "Với vai trò Technical Leader của team front-end 10 người, định hướng kỹ thuật cho nhiều dự án, phỏng vấn tuyển dụng, xây dựng quy trình code review, ước lượng tiến độ dự án và kèm cặp 2 developer từ junior lên mid-level.",
           },
         },
         {
@@ -280,23 +290,9 @@ const cvInput = {
         },
         {
           text: {
-            en: "Built multiple modules for LinkIt!, a K-12 assessment management and data analytics platform, covering test taking, grading, and administration.",
-            de: "Mehrere Module für LinkIt! entwickelt, eine Plattform für Prüfungsverwaltung und Datenanalyse im K-12-Bereich, für Testdurchführung, Bewertung und Administration.",
-            vi: "Xây dựng nhiều module cho LinkIt!, nền tảng quản lý kiểm tra và phân tích dữ liệu cho giáo dục phổ thông (K-12), gồm làm bài, chấm điểm và quản trị.",
-          },
-        },
-        {
-          text: {
-            en: "Built Canari, an on-demand cleaning service booking platform, from scratch and handed it over to the client within 6 months; also contributed to Snopac 911, an internal emergency dispatch system for recording and assigning 911 calls, and BeautyTab.",
-            de: "Canari, eine Buchungsplattform für Reinigungsdienste auf Abruf, von Grund auf entwickelt und innerhalb von 6 Monaten an den Kunden übergeben; außerdem an Snopac 911 mitgewirkt, einem internen Leitstellensystem zur Erfassung und Zuweisung von Notrufen, sowie an BeautyTab.",
-            vi: "Xây dựng từ đầu Canari, nền tảng đặt dịch vụ dọn dẹp theo yêu cầu, và bàn giao cho khách hàng trong vòng 6 tháng; đồng thời tham gia Snopac 911, hệ thống điều phối khẩn cấp nội bộ để ghi nhận và phân công cuộc gọi 911, và BeautyTab.",
-          },
-        },
-        {
-          text: {
-            en: "Ran hiring interviews, established the team’s code review process, and estimated project timelines; mentored 2 developers from junior to mid-level.",
-            de: "Bewerbungsgespräche geführt, den Code-Review-Prozess des Teams etabliert und Projektzeitpläne geschätzt; zwei Entwickler vom Junior- zum Mid-Level begleitet.",
-            vi: "Phỏng vấn tuyển dụng, xây dựng quy trình code review của team và ước lượng tiến độ dự án; kèm cặp 2 developer từ junior lên mid-level.",
+            en: "Built modules for LinkIt!, a K-12 assessment and analytics platform (test taking, grading, administration), and built Canari, an on-demand cleaning booking platform, from scratch, handing it over within 6 months.",
+            de: "Module für LinkIt! entwickelt, eine Prüfungs- und Analyseplattform im K-12-Bereich (Testdurchführung, Bewertung, Administration), und Canari, eine Buchungsplattform für Reinigungsdienste auf Abruf, von Grund auf entwickelt und innerhalb von 6 Monaten übergeben.",
+            vi: "Xây dựng các module cho LinkIt!, nền tảng kiểm tra và phân tích dữ liệu cho giáo dục phổ thông (làm bài, chấm điểm, quản trị), và xây dựng từ đầu Canari, nền tảng đặt dịch vụ dọn dẹp theo yêu cầu, bàn giao trong 6 tháng.",
           },
         },
       ],
@@ -516,16 +512,20 @@ const cvInput = {
     },
     {
       id: "quality",
-      name: { en: "Testing & back-end", de: "Tests & Backend", vi: "Kiểm thử & back-end" },
-      status: T,
+      name: { en: "Testing & quality", de: "Tests & Qualität", vi: "Kiểm thử & chất lượng" },
       items: [
         { name: "Vitest" },
+        { name: "Testing Library" },
+        { name: "MSW" },
         { name: "Playwright" },
         { name: "axe" },
-        { name: "Node.js" },
-        { name: "PostgreSQL" },
-        { name: "Turborepo" },
       ],
+    },
+    {
+      id: "backend",
+      name: { en: "Back-end & tooling", de: "Backend & Tooling", vi: "Back-end & công cụ" },
+      status: T,
+      items: [{ name: "Node.js" }, { name: "PostgreSQL" }, { name: "Turborepo" }],
     },
   ],
   education: [

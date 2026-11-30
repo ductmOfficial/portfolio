@@ -56,4 +56,13 @@ ECharts was imported as a whole. I switched it to selective, tree-shaken imports
 - Drove the move from JavaScript to TypeScript: about 75% of the code (75.6% of lines, 73.9% of files) is now TypeScript.
 - Enforced a layered architecture with ESLint rules, so imports that cross layers are flagged by the linter.
 
+## Tests that found real bugs
+
+The front-end had no automated tests. I added them in layers, starting where a mistake costs the most:
+
+- **Unit tests** with Vitest, Testing Library and MSW for the core: permissions and route guards, the token refresh queue, session handling, working-day calendars, KPI calculations and the virtualised table. More than 600 tests cover 99.6% of the statements in that core.
+- **End-to-end tests** with Playwright: 25 read-only scenarios against the development environment, from signing in and switching warehouses to every page a role may open, period filters, language and export.
+
+Writing them found 12 real bugs. Two were security issues: a redirect target that was trusted before it was resolved (an open redirect), and spreadsheet formulas that went through CSV export unescaped (a CSV injection). Others were a time-zone offset in scheduled job times, charts that crashed on a metric sent as `null`, and a table that stopped loading pages after a re-sort, which only the end-to-end tests could reproduce.
+
 > Client code and screens stay private. The diagrams are simplified and contain no proprietary code.

@@ -56,4 +56,13 @@ ECharts wurde vollständig importiert. Ich habe auf selektive, tree-shakebare Im
 - Die Migration von JavaScript zu TypeScript vorangetrieben: rund 75 % des Codes (75,6 % der Zeilen, 73,9 % der Dateien) sind inzwischen TypeScript.
 - Eine Schichtenarchitektur mit ESLint-Regeln durchgesetzt, sodass schichtübergreifende Imports vom Linter gemeldet werden.
 
+## Tests, die echte Fehler gefunden haben
+
+Das Frontend hatte keine automatisierten Tests. Ich habe sie schichtweise eingeführt, zuerst dort, wo ein Fehler am meisten kostet:
+
+- **Unit-Tests** mit Vitest, Testing Library und MSW für den Kern: Berechtigungen und Routen-Guards, die Warteschlange für den Token-Refresh, die Sitzungsverwaltung, Arbeitstagskalender, KPI-Berechnungen und die virtualisierte Tabelle. Über 600 Tests decken 99,6 % der Anweisungen dieses Kerns ab.
+- **End-to-End-Tests** mit Playwright: 25 rein lesende Szenarien gegen die Entwicklungsumgebung, von der Anmeldung und dem Lagerwechsel über jede Seite, die eine Rolle öffnen darf, bis zu Zeitraumfiltern, Sprache und Export.
+
+Dabei kamen 12 echte Fehler ans Licht. Zwei betrafen die Sicherheit: ein Weiterleitungsziel, dem vor seiner Auflösung vertraut wurde (ein Open Redirect), und Tabellenformeln, die unmaskiert durch den CSV-Export liefen (eine CSV-Injection). Dazu kamen eine Zeitzonenverschiebung bei geplanten Jobs, Diagramme, die bei einer als `null` gelieferten Kennzahl abstürzten, und eine Tabelle, die nach dem Umsortieren keine weiteren Seiten mehr lud; Letzteres ließ sich nur mit den End-to-End-Tests nachstellen.
+
 > Kundencode und Oberflächen bleiben vertraulich. Die Diagramme sind vereinfacht und enthalten keinen proprietären Code.

@@ -163,8 +163,7 @@ const cvInput = {
       company: "Heureka Business Solutions GmbH",
       city: "Pfullingen",
       country: "DE",
-      title: "Senior Front-end Engineer",
-      employment: "freelance",
+      title: "Front-end Developer → Senior Front-end Engineer",
       start: "2021-10",
       end: null,
       titleHistory: {
@@ -185,9 +184,9 @@ const cvInput = {
       highlights: [
         {
           text: {
-            en: "Top contributor to LOS with ~6,500 commits over 5 years, delivering 40+ modules for warehouse, transport, and finance operations with React, Redux Toolkit, React Query, and MUI.",
-            de: "Top-Contributor von LOS mit ~6.500 Commits in 5 Jahren; über 40 Module für Lager-, Transport- und Finanzprozesse mit React, Redux Toolkit, React Query und MUI umgesetzt.",
-            vi: "Người đóng góp nhiều nhất cho LOS với ~6.500 commit trong 5 năm, xây dựng hơn 40 module cho nghiệp vụ kho, vận tải và tài chính với React, Redux Toolkit, React Query và MUI.",
+            en: "Top contributor to LOS with ~6,500 commits over 5 years, delivering 40+ modules for warehouse, transport, and finance operations with React, Redux Toolkit, React Query (TanStack Query), and MUI.",
+            de: "Top-Contributor von LOS mit ~6.500 Commits in 5 Jahren; über 40 Module für Lager-, Transport- und Finanzprozesse mit React, Redux Toolkit, React Query (TanStack Query) und MUI umgesetzt.",
+            vi: "Người đóng góp nhiều nhất cho LOS với ~6.500 commit trong 5 năm, xây dựng hơn 40 module cho nghiệp vụ kho, vận tải và tài chính với React, Redux Toolkit, React Query (TanStack Query) và MUI.",
           },
         },
         {

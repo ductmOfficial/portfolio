@@ -32,11 +32,10 @@ export const de: Messages = {
   experience: {
     kicker: "Erfahrung",
     title: "Bisherige Route",
-    sub: "Vier Stationen, zehn Jahre.",
+    sub: "Fünf Stationen, zehn Jahre.",
     live: "Unterwegs",
     done: "Zugestellt",
     present: "heute",
-    early: "Vue.js-Anwendungen für Online-Gaming, Streaming und Medien.",
     freelance: "(freiberuflich)",
     fullTime: "(Festanstellung)",
     all: "Gesamte Erfahrung",

@@ -63,6 +63,8 @@ export const ProjectSchema = z.object({
   repo: z.string().optional(),
   stack: z.array(z.string()),
   caseStudy: z.boolean().optional(),
+  /** Listed under "Selected projects" on the CV and in its PDF. */
+  cv: z.boolean().optional(),
   ...tracked,
 });
 

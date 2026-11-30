@@ -159,13 +159,12 @@ Scripts of the site, run with `pnpm --filter web <script>`:
 
 Vercel builds the site from `main` with the project's root directory set to `apps/web`, the Next.js preset and its default build command (`next build`). There is no database and nothing to migrate.
 
-| Environment      | Branch        | Variables                                                 |
-| ---------------- | ------------- | --------------------------------------------------------- |
-| Production       | `main`        | none (`NEXT_PUBLIC_SITE_URL` only for a different domain) |
-| Preview          | pull requests | none                                                      |
-| Preview, roadmap | `target`      | `NEXT_PUBLIC_CV_MODE=target`                              |
+| Environment | Branch        | Variables                                                 |
+| ----------- | ------------- | --------------------------------------------------------- |
+| Production  | `main`        | none (`NEXT_PUBLIC_SITE_URL` only for a different domain) |
+| Preview     | pull requests | none                                                      |
 
-Pull requests get preview deployments. The `target` branch is deployed as a protected preview with `NEXT_PUBLIC_CV_MODE=target`; update it with `git push origin main:target`.
+Pull requests get preview deployments. To see the roadmap items, run `pnpm --filter web dev:target` locally (see [Verified vs target content](#verified-vs-target-content)).
 
 ## Troubleshooting
 

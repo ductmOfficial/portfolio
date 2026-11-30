@@ -9,6 +9,7 @@
  * The check compares the committed PDF's text with the text of the live page, not with a fresh
  * PDF: rendering differs between Chrome builds (CI vs a laptop), the words must not. Whitespace,
  * case (CSS uppercase) and Unicode forms (ligatures, Vietnamese diacritics) are normalised.
+ * Both modes also fail when a CV runs past MAX_PAGES.
  */
 import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -17,7 +18,8 @@ import { chromium } from "@playwright/test";
 import { extractText, getDocumentProxy } from "unpdf";
 
 const LOCALES = ["en", "de", "vi"];
-const PORT = 3400;
+const PORT = Number(process.env.CV_PDF_PORT ?? 3400);
+const MAX_PAGES = 2;
 const BASE = `http://localhost:${PORT}`;
 const check = process.argv.includes("--check");
 const file = (locale) => `public/cv/duc-tran-cv-${locale}.pdf`;
@@ -28,6 +30,18 @@ if (!existsSync(".next/BUILD_ID")) {
 }
 if (process.env.NEXT_PUBLIC_CV_MODE === "target") {
   console.error("Refusing to export the CV from a target (roadmap) build.");
+  process.exit(1);
+}
+
+// Another app on the port would answer instead of this build and the export would read its pages.
+const portTaken = await fetch(BASE).then(
+  () => true,
+  () => false,
+);
+if (portTaken) {
+  console.error(
+    `Port ${PORT} is already in use. Stop that server or set CV_PDF_PORT to a free port.`,
+  );
   process.exit(1);
 }
 
@@ -57,11 +71,15 @@ const normalise = (s) =>
     .replace(/[\s\u00ad\u200b]+/g, "")
     .toLocaleLowerCase();
 
-const pdfText = async (bytes) => {
-  const { text } = await extractText(await getDocumentProxy(new Uint8Array(bytes)), {
-    mergePages: true,
-  });
+const pdfText = async (doc) => {
+  const { text } = await extractText(doc, { mergePages: true });
   return normalise(text);
+};
+
+const tooLong = (locale, pages) => {
+  if (pages <= MAX_PAGES) return false;
+  console.log(`LONG  ${file(locale)} has ${pages} pages, the limit is ${MAX_PAGES}`);
+  return true;
 };
 
 /** Visible text of the CV sheet, in document order; screen-reader-only labels are not printed. */
@@ -102,7 +120,9 @@ try {
     if (!check) {
       const pdf = await page.pdf({ preferCSSPageSize: true, printBackground: true });
       await writeFile(file(locale), pdf);
-      console.log(`wrote ${file(locale)} (${Math.round(pdf.length / 1024)} kB)`);
+      const { numPages } = await getDocumentProxy(new Uint8Array(pdf));
+      console.log(`wrote ${file(locale)} (${Math.round(pdf.length / 1024)} kB, ${numPages} pages)`);
+      if (tooLong(locale, numPages)) failed = true;
       continue;
     }
     if (!existsSync(file(locale))) {
@@ -110,8 +130,10 @@ try {
       failed = true;
       continue;
     }
+    const doc = await getDocumentProxy(new Uint8Array(await readFile(file(locale))));
+    if (tooLong(locale, doc.numPages)) failed = true;
     const expected = normalise(await pageText(page));
-    const actual = await pdfText(await readFile(file(locale)));
+    const actual = await pdfText(doc);
     if (expected === actual) {
       console.log(`ok    ${file(locale)}`);
     } else {
@@ -126,7 +148,9 @@ try {
 
 if (failed) {
   console.error(
-    "\nThe CV PDFs are out of date with the site. Run `pnpm build && pnpm cv:pdf` and commit public/cv.",
+    check
+      ? `\nThe CV PDFs are out of date with the site or longer than ${MAX_PAGES} pages. Shorten the CV if needed, then run \`pnpm build && pnpm cv:pdf\` and commit public/cv.`
+      : `\nA CV runs past ${MAX_PAGES} pages. Shorten the content in src/content/cv.ts.`,
   );
   process.exit(1);
 }

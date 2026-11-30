@@ -1,0 +1,62 @@
+## Warum ich sie gebaut habe
+
+Notch ist eine App für Gesundheitsakten der Familie. Eltern erfassen Messungen, Impfungen und Krankheiten eines Kindes und sehen das Wachstum im Vergleich zu den WHO-Wachstumsstandards, die nächste Impfung nach dem nationalen Impfplan und den Verlauf der letzten Krankheit. Sie läuft auf Vietnamesisch und Englisch unter [notch-tmd.vercel.app](https://notch-tmd.vercel.app); eine Demo mit dem fiktiven Kind Mây braucht kein Konto.
+
+Es ist mein Full-Stack-Projekt: eine Person, vom Datenbankschema bis zum Deployment, mit denselben Ansprüchen wie bei Kundenprojekten.
+
+Der Stack: Next.js 16 (App Router, Server Components, Server Actions), React 19, PostgreSQL auf Neon mit Drizzle, Zod, Better Auth, Resend, Sen UI und Tailwind CSS, deployt auf Vercel.
+
+## Prinzipien, die sie geprägt haben
+
+- **Jeder Bildschirm beantwortet eine Frage:** Wächst das Kind gut, welche Impfung ist die nächste, wie verlief die letzte Krankheit.
+- **Erfasst werden nur gelegentliche Ereignisse,** und ein Eintrag braucht höchstens drei Tipps.
+- **Die App dokumentiert, sie diagnostiziert nie** und berechnet keine Medikamentendosen.
+- **Gesundheitsdaten sind sensibel.** Keine Namen von Kindern und keine Gesundheitsdetails in E-Mails, Kalendereinträgen oder Fehlerberichten.
+
+<Figure
+  src="/work/notch/today.webp"
+  width={1280}
+  height={800}
+  alt="Notch-Seite Heute in der Demo: Mây ist 1 Jahr 6 Monate alt, ein Hinweis, dass seit der letzten Messung 34 Tage vergangen sind, Karten für Gewicht und Länge mit der Einstufung Normal und Perzentilbalken, der nächste Impftermin als 25 Tage überfällig, die nächsten 30 Tage und der letzte Meilenstein."
+  caption="Heute, in der Demo. Alle gezeigten Einträge gehören zum fiktiven Kind."
+/>
+
+## Vom Schema bis zum Bildschirm
+
+Die Fachlogik liegt in reinen TypeScript-Paketen ohne React: `@notch/growth` berechnet WHO-z-Werte und Perzentile aus den LMS-Tabellen, `@notch/vaccines` enthält den Impfstoffkatalog und den nationalen Impfplan aus dem Rundschreiben 52/2025 des Gesundheitsministeriums, und `@notch/db` enthält Drizzle-Schema, Migrationen und Abfragen. Die App liest über Server Components und schreibt über Server Actions, die vor jedem Datenbankzugriff Sitzung, Familie und Rolle prüfen.
+
+Eine Messung erscheint nie als bloßer z-Wert. Sie kommt mit der Bezeichnung der WHO (normal, wachstumsverzögert, untergewichtig und so weiter), dem Normalbereich im Alter des Kindes in Kilogramm oder Zentimetern und einem Hinweis, wenn die Kurve eine Linie des Diagramms kreuzt. Der Rat endet bei „die nächsten Messungen beobachten“ oder „das Diagramm zum Kinderarzt mitnehmen“.
+
+<Figure
+  src="/work/notch/growth.webp"
+  width={1280}
+  height={800}
+  alt="Notch-Wachstumsseite: Karten für Gewicht, Länge und BMI mit der Einstufung Normal, Normalbereich, Perzentil und z-Wert, darunter drei WHO-Diagramme für Gewicht, Länge und BMI nach Alter mit den Messungen des Kindes zwischen den Linien -3 und +3."
+  caption="Wachstum im Vergleich zu den WHO-Standards: zuerst die Einordnung, Perzentil und z-Wert klein darunter."
+/>
+
+## Anmeldung, Rollen und Teilen
+
+- **Nur E-Mail-Links,** mit dem Magic-Link-Plugin von Better Auth, versendet über Resend. Es gibt kein Passwort, das durchsickern kann, und ein Link gilt einmal, zehn Minuten lang. Nur die Inhaber und die von ihnen eingeladenen Angehörigen bekommen einen, und das Formular antwortet für jede Adresse gleich.
+- **Rollen.** Ein Inhaber lädt Angehörige als Bearbeiter oder Leser ein. Leser sehen keine Bearbeitungselemente, und jede Server Action prüft die Rolle auf dem Server erneut.
+- **Teilen ohne Konto.** Inhaber und Bearbeiter können die Seite eines Kindes für 7 Tage, 30 Tage oder bis zum Widerruf teilen. Der Link trägt ein zufälliges 32-Byte-Token, die Seite ist `noindex` und `no-store` und zeigt weder das Gesundheitstagebuch noch die Geburtsdaten. Eine offen gelassene Seite bemerkt innerhalb einer Minute, dass ihr Link widerrufen wurde.
+
+<Figure
+  src="/work/notch/vaccines.webp"
+  width={1280}
+  height={800}
+  alt="Notch-Impfseite: 18 Dosen gegeben und 13 von 22 Krankheiten abgedeckt, ein Button zum Herunterladen des Kalenders und Termine für Grippe und einen Sechsfachimpfstoff als überfällig, Hand-Fuß-Mund-Krankheit in 70 Tagen und Meningokokken ACWY noch ohne Datum."
+  caption="Impfungen: Termine, überfällige Dosen und ein Kalender-Download ohne Angaben zum Kind."
+/>
+
+## Installierbar, aber nichts auf dem Telefon gespeichert
+
+Notch ist eine Progressive Web App und lässt sich zum Startbildschirm hinzufügen. Der Service Worker speichert nur eine Offline-Seite: Einträge kommen immer aus dem Netz und werden nie auf dem Gerät abgelegt. Die Demo liest aus einer PGlite-Datenbank im Arbeitsspeicher, die je Serverinstanz aufgebaut wird, sodass Besucher nie echte Daten berühren.
+
+## Getestet wie ein Produkt
+
+- **1.227 Unit-Tests** mit Vitest: WHO-z-Werte, der Impfplan, Datenbankabfragen auf PGlite im Arbeitsspeicher und App-Logik.
+- **405 End-to-End-Tests** mit Playwright und axe (WCAG 2.2 AA), hell und dunkel, auf Desktop und Mobilgerät. Sie melden sich über den echten E-Mail-Link-Ablauf an, lesen den Link aus einem Datei-Postausgang und laufen gegen frische PGlite-Datenbanken, ganz ohne `.env` und Docker.
+- **Das Deployment** läuft auf Vercel in Singapur, mit Neon in derselben Region. Jeder Build wendet ausstehende Migrationen an, bevor er live geht, und Preview-Deployments nutzen einen eigenen Datenbank-Branch, der nur das fiktive Kind enthält.
+
+Live: [notch-tmd.vercel.app](https://notch-tmd.vercel.app) · [Quellcode auf GitHub](https://github.com/ductmOfficial/notch).

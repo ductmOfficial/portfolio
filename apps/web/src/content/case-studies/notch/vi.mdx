@@ -1,0 +1,62 @@
+## Vì sao làm
+
+Notch là ứng dụng sổ sức khoẻ gia đình. Cha mẹ ghi lại số đo, mũi tiêm và các lần ốm của trẻ, rồi xem tăng trưởng so với chuẩn tăng trưởng của WHO, mũi tiêm tiếp theo theo lịch tiêm chủng quốc gia và diễn biến lần ốm gần nhất. Ứng dụng chạy bằng tiếng Việt và tiếng Anh tại [notch-tmd.vercel.app](https://notch-tmd.vercel.app), có bản demo với bé Mây giả lập, không cần tài khoản.
+
+Đây là dự án full-stack của tôi: một người làm từ schema cơ sở dữ liệu đến deploy, với cùng tiêu chuẩn như dự án cho khách hàng.
+
+Stack: Next.js 16 (App Router, Server Components, Server Actions), React 19, PostgreSQL trên Neon với Drizzle, Zod, Better Auth, Resend, Sen UI và Tailwind CSS, deploy trên Vercel.
+
+## Những nguyên tắc định hình ứng dụng
+
+- **Mỗi màn hình trả lời một câu hỏi:** bé có lớn tốt không, mũi tiêm nào tiếp theo, lần ốm vừa rồi ra sao.
+- **Chỉ ghi các sự kiện thỉnh thoảng mới có,** và mỗi lần ghi tối đa ba chạm.
+- **Ứng dụng theo dõi, không bao giờ chẩn đoán** hay tính liều thuốc.
+- **Dữ liệu sức khoẻ là nhạy cảm.** Không có tên trẻ hay chi tiết sức khoẻ trong email, lịch hay báo cáo lỗi.
+
+<Figure
+  src="/work/notch/today.webp"
+  width={1280}
+  height={800}
+  alt="Trang Hôm nay của Notch ở chế độ demo: Mây 1 tuổi 6 tháng, lời nhắc đã 34 ngày từ lần đo gần nhất, thẻ cân nặng và chiều dài được đánh giá Bình thường kèm thanh bách phân vị, lịch tiêm tiếp theo đã quá hạn 25 ngày, 30 ngày tới và cột mốc gần nhất."
+  caption="Trang Hôm nay ở chế độ demo. Mọi bản ghi trong ảnh đều thuộc về bé giả lập."
+/>
+
+## Từ schema đến màn hình
+
+Logic nghiệp vụ nằm trong các package TypeScript thuần, không có React: `@notch/growth` tính z-score và bách phân vị theo bảng LMS của WHO, `@notch/vaccines` chứa danh mục vaccine và lịch tiêm chủng quốc gia theo Thông tư 52/2025 của Bộ Y tế, còn `@notch/db` chứa schema Drizzle, migration và truy vấn. Ứng dụng đọc dữ liệu qua Server Components và ghi qua Server Actions; mỗi action kiểm tra phiên đăng nhập, gia đình và vai trò trước khi chạm vào cơ sở dữ liệu.
+
+Một lần đo không bao giờ chỉ hiện con số z-score. Kèm theo là tên gọi của WHO (bình thường, thấp còi, nhẹ cân và các mức khác), khoảng bình thường ở tuổi của trẻ tính bằng kg hoặc cm, và ghi chú khi đường tăng trưởng cắt qua một đường của biểu đồ. Lời khuyên dừng ở mức "theo dõi các lần đo tiếp theo" hoặc "mang biểu đồ đến bác sĩ nhi".
+
+<Figure
+  src="/work/notch/growth.webp"
+  width={1280}
+  height={800}
+  alt="Trang tăng trưởng của Notch: thẻ cân nặng, chiều dài và BMI được đánh giá Bình thường, kèm khoảng bình thường, bách phân vị và z-score, bên dưới là ba biểu đồ WHO cân nặng, chiều dài và BMI theo tuổi với các lần đo của trẻ nằm giữa đường -3 và +3."
+  caption="Tăng trưởng so với chuẩn WHO: đánh giá hiện trước, bách phân vị và z-score ở chữ nhỏ."
+/>
+
+## Đăng nhập, vai trò và chia sẻ
+
+- **Chỉ đăng nhập bằng link qua email,** dùng plugin magic link của Better Auth, gửi qua Resend. Không có mật khẩu để bị lộ, và mỗi link chỉ dùng được một lần trong mười phút. Chỉ chủ sở hữu và người thân được họ mời mới nhận được link, và biểu mẫu trả lời như nhau với mọi địa chỉ.
+- **Vai trò.** Chủ sở hữu mời người thân với vai trò người sửa hoặc người xem. Người xem không thấy nút chỉnh sửa, và mọi Server Action đều kiểm tra lại vai trò trên server.
+- **Chia sẻ không cần tài khoản.** Chủ sở hữu hoặc người sửa có thể chia sẻ trang của trẻ trong 7 ngày, 30 ngày hoặc đến khi thu hồi. Link chứa một token ngẫu nhiên 32 byte, trang được đặt `noindex` và `no-store`, và không bao giờ hiện nhật ký sức khoẻ hay thông tin khai sinh. Một trang đang mở sẽ phát hiện link bị thu hồi trong vòng một phút.
+
+<Figure
+  src="/work/notch/vaccines.webp"
+  width={1280}
+  height={800}
+  alt="Trang tiêm chủng của Notch: đã tiêm 18 mũi và phòng được 13 trên 22 bệnh, nút tải lịch, và các lịch hẹn: cúm và vaccine 6 trong 1 đã quá hạn, tay chân miệng sau 70 ngày, não mô cầu ACWY chưa có ngày."
+  caption="Tiêm chủng: lịch hẹn, mũi quá hạn và tệp lịch tải về không chứa thông tin của trẻ."
+/>
+
+## Cài được lên điện thoại, nhưng không lưu gì trên máy
+
+Notch là một progressive web app, có thể thêm vào màn hình chính. Service worker chỉ lưu một trang offline: bản ghi luôn lấy từ mạng và không bao giờ được lưu trên thiết bị. Bản demo đọc từ cơ sở dữ liệu PGlite trong bộ nhớ, dựng riêng cho mỗi instance server, nên người xem không bao giờ chạm vào dữ liệu thật.
+
+## Kiểm thử như một sản phẩm
+
+- **1.227 unit test** với Vitest: z-score của WHO, lịch tiêm, truy vấn cơ sở dữ liệu trên PGlite trong bộ nhớ và logic của ứng dụng.
+- **405 test end-to-end** với Playwright và axe (WCAG 2.2 AA), ở giao diện sáng và tối, trên desktop và mobile. Test đăng nhập bằng đúng luồng link qua email, đọc link từ một hộp thư dạng file, chạy trên cơ sở dữ liệu PGlite mới tinh, nên không cần `.env` hay Docker.
+- **Deploy** chạy trên Vercel ở Singapore, Neon đặt cùng khu vực. Mỗi lần build đều chạy các migration còn thiếu trước khi lên production, và bản preview dùng một nhánh cơ sở dữ liệu riêng chỉ chứa bé giả lập.
+
+Xem trực tiếp: [notch-tmd.vercel.app](https://notch-tmd.vercel.app) · [mã nguồn trên GitHub](https://github.com/ductmOfficial/notch).

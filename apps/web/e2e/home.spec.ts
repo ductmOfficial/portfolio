@@ -9,6 +9,7 @@ const pages = [
   "/work/multi-tenant-wms",
   "/work/los-dashboards",
   "/work/lumi",
+  "/work/notch",
   "/work/sen-ui",
   "/skills",
   "/about",

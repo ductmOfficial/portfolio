@@ -412,6 +412,12 @@ const cvInput = {
         de: "Full-Stack · eigenes Projekt",
         vi: "Full-stack · dự án cá nhân",
       },
+      title: {
+        en: "A family health records app, from schema to deploy",
+        de: "Eine App für Gesundheitsakten der Familie, vom Schema bis zum Deployment",
+        vi: "Ứng dụng sổ sức khoẻ gia đình, từ schema đến deploy",
+      },
+      caseStudy: true,
       cv: true,
       url: "https://notch-tmd.vercel.app",
       repo: "https://github.com/ductmOfficial/notch",

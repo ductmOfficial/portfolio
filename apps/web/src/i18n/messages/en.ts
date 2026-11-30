@@ -24,11 +24,10 @@ export const en = {
   experience: {
     kicker: "Experience",
     title: "Route so far",
-    sub: "Four stops, ten years.",
+    sub: "Five stops, ten years.",
     live: "In transit",
     done: "Delivered",
     present: "Present",
-    early: "Vue.js applications for online gaming, streaming and media.",
     freelance: "(Freelance)",
     fullTime: "(Full-time)",
     all: "Full experience",

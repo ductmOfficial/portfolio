@@ -32,11 +32,10 @@ export const vi: Messages = {
   experience: {
     kicker: "Kinh nghiệm",
     title: "Hành trình",
-    sub: "Bốn chặng, mười năm.",
+    sub: "Năm chặng, mười năm.",
     live: "Đang vận chuyển",
     done: "Đã giao",
     present: "nay",
-    early: "Ứng dụng Vue.js cho game online, streaming và truyền thông.",
     freelance: "(Freelance)",
     fullTime: "(Toàn thời gian)",
     all: "Toàn bộ kinh nghiệm",

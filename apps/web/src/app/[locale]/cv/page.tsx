@@ -104,12 +104,17 @@ export default async function CvPage({ params }: LocaleParams) {
           <div className="flex flex-col gap-5">
             {main.map((e) => (
               <div key={e.id} className="flex flex-col gap-1.5">
-                <div className="cv-keep flex flex-wrap items-baseline justify-between gap-x-4">
-                  <h3 className="text-[14.5px] font-semibold">
-                    {e.title}
-                    {employment(e)} · {e.company}
+                {/* From sm up the dates stay on the first line and a long title wraps beside them. */}
+                <div className="cv-keep flex flex-wrap items-baseline justify-between gap-x-4 sm:flex-nowrap">
+                  <h3 className="min-w-0 text-[14.5px] font-semibold">
+                    {/* Keep the title and the company whole, so a long heading breaks between them. */}
+                    <span className="sm:whitespace-nowrap">
+                      {e.title}
+                      {employment(e)} ·
+                    </span>{" "}
+                    <span className="sm:whitespace-nowrap">{e.company}</span>
                   </h3>
-                  <span className="tabular font-mono text-[11.5px] text-muted">
+                  <span className="tabular shrink-0 font-mono text-[11.5px] text-muted">
                     {formatRange(e.start, e.end, t.experience.present, locale)}
                     {" · "}
                     {tx(e.city, locale)}, {e.country}

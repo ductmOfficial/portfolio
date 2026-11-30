@@ -113,38 +113,16 @@ export function StatusBoard({ cv, t, locale }: Ctx) {
 }
 
 export function ExperienceRoute({ cv, t, locale }: Ctx) {
-  const full = cv.experience.filter((e) => !e.compact);
-  const early = cv.experience.filter((e) => e.compact);
-  const first = early[0];
-  const earlyStart = early.map((e) => e.start).sort()[0];
-  const earlyEnd = early
-    .map((e) => e.end ?? "9999-12")
-    .sort()
-    .at(-1);
-  const stops = [
-    ...(first && earlyStart && earlyEnd
-      ? [
-          {
-            key: "early",
-            dates: formatRange(earlyStart, earlyEnd, t.experience.present, locale),
-            company: early.map((e) => e.company).join(" · "),
-            place: `${first.country} · ${tx(first.city, locale)}`,
-            role: first.title,
-            line: t.experience.early,
-            live: false,
-          },
-        ]
-      : []),
-    ...[...full].reverse().map((e) => ({
-      key: e.id,
-      dates: formatRange(e.start, e.end, t.experience.present, locale),
-      company: e.company.replace(/ GmbH$/, ""),
-      place: `${e.country} · ${tx(e.city, locale)}`,
-      role: e.employment === "freelance" ? `${e.title} ${t.experience.freelance}` : e.title,
-      line: tx(e.summary, locale),
-      live: e.end === null,
-    })),
-  ];
+  // Oldest first, one stop per job.
+  const stops = [...cv.experience].reverse().map((e) => ({
+    key: e.id,
+    dates: formatRange(e.start, e.end, t.experience.present, locale),
+    company: e.company.replace(/ GmbH$/, ""),
+    place: `${e.country} · ${tx(e.city, locale)}`,
+    role: e.employment === "freelance" ? `${e.title} ${t.experience.freelance}` : e.title,
+    line: tx(e.summary, locale),
+    live: e.end === null,
+  }));
   return (
     <section id="experience" className="border-b border-line">
       <Container className="flex flex-col gap-12 py-24">
@@ -156,7 +134,7 @@ export function ExperienceRoute({ cv, t, locale }: Ctx) {
         />
         <ol
           data-route=""
-          className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-8 gap-y-12"
+          className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-x-8 gap-y-12"
         >
           {stops.map((s, i) => (
             <li

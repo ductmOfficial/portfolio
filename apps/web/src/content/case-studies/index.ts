@@ -34,6 +34,13 @@ export const caseStudies: Record<string, CaseStudy> = {
       vi: () => import("./lumi/vi.mdx"),
     },
   },
+  notch: {
+    body: {
+      en: () => import("./notch/en.mdx"),
+      de: () => import("./notch/de.mdx"),
+      vi: () => import("./notch/vi.mdx"),
+    },
+  },
   "sen-ui": {
     body: {
       en: () => import("./sen-ui/en.mdx"),

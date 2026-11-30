@@ -56,4 +56,13 @@ ECharts trước đó được import toàn bộ. Tôi chuyển sang import ch�
 - Dẫn dắt việc chuyển từ JavaScript sang TypeScript: khoảng 75% mã nguồn (75,6% số dòng, 73,9% số file) giờ là TypeScript.
 - Áp đặt kiến trúc phân lớp bằng quy tắc ESLint, để linter báo lỗi khi có import vượt lớp.
 
+## Test tìm ra lỗi thật
+
+Front-end trước đó chưa có test tự động. Tôi thêm test theo từng lớp, bắt đầu từ chỗ lỗi gây thiệt hại nhiều nhất:
+
+- **Unit test** với Vitest, Testing Library và MSW cho phần lõi: phân quyền và route guard, hàng đợi refresh token, xử lý phiên đăng nhập, lịch ngày làm việc, tính toán KPI và bảng ảo hoá. Hơn 600 test phủ 99,6% câu lệnh của phần lõi này.
+- **Test end-to-end** với Playwright: 25 kịch bản chỉ đọc trên môi trường phát triển, từ đăng nhập, chuyển kho, mở mọi trang mà một vai trò được phép, đến bộ lọc theo kỳ, ngôn ngữ và xuất dữ liệu.
+
+Quá trình viết test tìm ra 12 lỗi thật. Hai lỗi liên quan bảo mật: đích chuyển hướng được tin trước khi được phân giải (open redirect), và công thức bảng tính đi qua chức năng xuất CSV mà không được vô hiệu hoá (CSV injection). Các lỗi khác gồm lệch múi giờ ở thời gian chạy job theo lịch, biểu đồ bị lỗi khi một chỉ số trả về `null`, và một bảng ngừng tải thêm trang sau khi đổi thứ tự sắp xếp, lỗi mà chỉ test end-to-end mới tái hiện được.
+
 > Mã nguồn và giao diện của khách hàng được giữ kín. Sơ đồ đã được đơn giản hoá và không chứa mã độc quyền.

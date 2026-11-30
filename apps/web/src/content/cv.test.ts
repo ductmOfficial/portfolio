@@ -13,15 +13,15 @@ describe("selectCv", () => {
 
   it("hides target highlights, projects and certifications in production", () => {
     const bbx = prod.experience.find((e) => e.id === "bbx-intra");
-    expect(bbx?.highlights).toHaveLength(6);
-    expect(preview.experience.find((e) => e.id === "bbx-intra")?.highlights).toHaveLength(10);
+    expect(bbx?.highlights).toHaveLength(8);
+    expect(preview.experience.find((e) => e.id === "bbx-intra")?.highlights).toHaveLength(11);
     expect(prod.projects.map((p) => p.id)).toEqual(["multi-tenant-wms", "los-dashboards", "lumi"]);
     expect(prod.contacts.map((c) => c.kind)).toContain("github");
     expect(prod.certifications).toEqual([]);
   });
 
   it("removes target skill groups and target items inside verified groups", () => {
-    expect(prod.skills.map((g) => g.id)).not.toContain("quality");
+    expect(prod.skills.map((g) => g.id)).not.toContain("backend");
     const fe = prod.skills.find((g) => g.id === "frontend")?.items.map((i) => i.name);
     expect(fe).not.toContain("React Native");
   });

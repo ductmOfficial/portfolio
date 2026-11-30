@@ -11,12 +11,12 @@ describe("selectCv", () => {
     expect(preview.headline).toContain("React Native");
   });
 
-  it("hides target highlights, projects, contacts and certifications in production", () => {
+  it("hides target highlights, projects and certifications in production", () => {
     const bbx = prod.experience.find((e) => e.id === "bbx-intra");
     expect(bbx?.highlights).toHaveLength(6);
     expect(preview.experience.find((e) => e.id === "bbx-intra")?.highlights).toHaveLength(10);
     expect(prod.projects.map((p) => p.id)).toEqual(["multi-tenant-wms", "los-dashboards", "lumi"]);
-    expect(prod.contacts.some((c) => c.kind === "github")).toBe(false);
+    expect(prod.contacts.map((c) => c.kind)).toContain("github");
     expect(prod.certifications).toEqual([]);
   });
 

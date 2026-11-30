@@ -129,7 +129,7 @@ export const de: Messages = {
   contact: {
     kicker: "Kontakt",
     title: "Sprechen wir.",
-    text: "Offen für Senior-Frontend-Rollen, remote oder mit Umzug.",
+    text: "Offen für Senior-Frontend-Rollen in Ho-Chi-Minh-Stadt oder remote.",
   },
   preview: {
     banner:

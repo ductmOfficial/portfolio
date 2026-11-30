@@ -102,12 +102,13 @@ test("keeps the chosen theme when switching language and page", async ({ page })
 });
 
 test("footer sits at the bottom of the viewport on short pages", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 1400 });
+  // Taller than the work page, so the page is short for this viewport.
+  await page.setViewportSize({ width: 1440, height: 2400 });
   await page.goto("/en/work");
   const bottom = await page
     .locator("footer")
     .evaluate((f) => Math.round(f.getBoundingClientRect().bottom));
-  expect(bottom).toBe(1400);
+  expect(bottom).toBe(2400);
 });
 
 test.describe("motion", () => {

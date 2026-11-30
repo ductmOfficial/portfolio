@@ -71,7 +71,7 @@ test("every case-study card leads to its page", async ({ page }) => {
       .map((a) => a.getAttribute("href"))
       .filter((h): h is string => h?.startsWith("/en/work/") ?? false),
   );
-  expect(new Set(hrefs).size).toBe(3);
+  expect(new Set(hrefs).size).toBe(4);
   for (const href of new Set(hrefs)) {
     const res = await page.request.get(href);
     expect(res.status()).toBe(200);

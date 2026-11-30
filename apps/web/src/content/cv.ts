@@ -422,9 +422,9 @@ const cvInput = {
       url: "https://notch-tmd.vercel.app",
       repo: "https://github.com/ductmOfficial/notch",
       description: {
-        en: "Family health records app: Next.js 16 (App Router), PostgreSQL on Neon with Drizzle, Better Auth and Resend; owner, editor and viewer roles, an installable PWA, a demo mode, and end-to-end tests with Playwright and axe.",
-        de: "App für Gesundheitsakten der Familie: Next.js 16 (App Router), PostgreSQL auf Neon mit Drizzle, Better Auth und Resend; Rollen für Inhaber, Bearbeiter und Leser, installierbare PWA, Demomodus und End-to-End-Tests mit Playwright und axe.",
-        vi: "Ứng dụng sổ sức khoẻ gia đình: Next.js 16 (App Router), PostgreSQL trên Neon với Drizzle, Better Auth và Resend; vai trò chủ sở hữu, người sửa và người xem, PWA cài được, chế độ demo và test end-to-end với Playwright và axe.",
+        en: "A child growth, vaccination and health-record app for families: Next.js 16 (App Router), PostgreSQL on Neon with Drizzle, Better Auth and Resend; owner, editor and viewer roles, an installable PWA, a demo mode, and end-to-end tests with Playwright and axe.",
+        de: "App für Wachstum, Impfungen und Gesundheit von Kindern, für Familien: Next.js 16 (App Router), PostgreSQL (Neon) mit Drizzle, Better Auth, Resend; Rollen (Inhaber, Bearbeiter, Leser), PWA, Demomodus, E2E-Tests mit Playwright und axe.",
+        vi: "Ứng dụng theo dõi tăng trưởng, tiêm chủng và sức khoẻ của trẻ cho gia đình: Next.js 16 (App Router), PostgreSQL trên Neon với Drizzle, Better Auth và Resend; vai trò chủ sở hữu, người sửa và người xem, PWA cài được, chế độ demo và test end-to-end với Playwright và axe.",
       },
       metric: "Next.js · PostgreSQL",
       stack: ["Next.js", "PostgreSQL", "Drizzle", "Better Auth", "Playwright"],
@@ -445,7 +445,7 @@ const cvInput = {
       repo: "https://github.com/ductmOfficial/sen-ui",
       description: {
         en: "Open-source React component library: 8 accessible components, partly built on React Aria, and a virtualized DataTable that follows the ARIA grid pattern. 137 unit tests and 46 story tests with axe, a public Storybook, and releases to npm with Changesets.",
-        de: "Open-Source-Komponentenbibliothek für React: 8 barrierefreie Komponenten, teils auf React Aria, und eine virtualisierte DataTable nach dem ARIA-Grid-Muster; 137 Unit- und 46 Story-Tests mit axe, öffentliches Storybook, npm-Releases mit Changesets.",
+        de: "Open-Source-React-Komponentenbibliothek: 8 barrierefreie Komponenten, teils auf React Aria, und eine virtualisierte DataTable im ARIA-Grid-Muster; 137 Unit- und 46 Story-Tests mit axe, öffentliches Storybook, npm-Releases per Changesets.",
         vi: "Thư viện component React mã nguồn mở: 8 component có accessibility, một phần dựng trên React Aria, và DataTable ảo hoá theo mẫu ARIA grid. 137 unit test và 46 story test có axe, Storybook công khai, phát hành lên npm bằng Changesets.",
       },
       metric: "npm · 0.5.0",
@@ -595,7 +595,7 @@ const cvInput = {
       level: {
         verified: {
           en: "Working proficiency: daily written communication with German clients since 2021",
-          de: "Berufliche Kenntnisse: tägliche schriftliche Kommunikation mit deutschen Kunden seit 2021",
+          de: "Berufliche Kenntnisse: täglich schriftlich mit deutschen Kunden seit 2021",
           vi: "Dùng trong công việc: trao đổi bằng văn bản hằng ngày với khách hàng Đức từ 2021",
         },
         target: {

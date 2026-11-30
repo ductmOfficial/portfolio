@@ -102,7 +102,7 @@ The browser tests and the CV scripts start this build themselves on other ports 
 | `pnpm format:check` / `pnpm format` | Prettier check / write                                                               |
 | `pnpm build`                        | Static production build                                                              |
 | `pnpm --filter web e2e`             | Playwright and axe (WCAG 2.2 AA) in light and dark, desktop and mobile, on port 3100 |
-| `pnpm --filter web cv:check`        | The committed CV PDFs still match the site, on port 3400                             |
+| `pnpm --filter web cv:check`        | The committed CV PDFs still match the site and fit on two pages, on port 3400        |
 | `pnpm --filter web lighthouse`      | Lighthouse CI with the budgets in `lighthouserc.json`, on port 3500                  |
 
 The last three need a production build and a browser:
@@ -144,16 +144,16 @@ Root scripts run in every package through Turborepo:
 
 Scripts of the site, run with `pnpm --filter web <script>`:
 
-| Script                | What it does                                                              |
-| --------------------- | ------------------------------------------------------------------------- |
-| `dev` / `dev:target`  | Dev server with verified content / with roadmap items (see below)         |
-| `start`               | Serve the last production build                                           |
-| `check`               | `lint`, `typecheck`, `test` and `build` of the site in a row              |
-| `test:json`           | Unit tests with a JSON report for `/metrics` (CI)                         |
-| `e2e`                 | Playwright and axe: WCAG 2.2 AA in light and dark, desktop and mobile     |
-| `cv:pdf` / `cv:check` | Export the CV PDFs / check that they still match the site (after `build`) |
-| `lighthouse`          | Lighthouse CI with the budgets in `lighthouserc.json` (after `build`)     |
-| `metrics:pull`        | Update `/metrics` from the latest green CI run on `main` (needs `gh`)     |
+| Script                | What it does                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| `dev` / `dev:target`  | Dev server with verified content / with roadmap items (see below)                              |
+| `start`               | Serve the last production build                                                                |
+| `check`               | `lint`, `typecheck`, `test` and `build` of the site in a row                                   |
+| `test:json`           | Unit tests with a JSON report for `/metrics` (CI)                                              |
+| `e2e`                 | Playwright and axe: WCAG 2.2 AA in light and dark, desktop and mobile                          |
+| `cv:pdf` / `cv:check` | Export the CV PDFs / check that they still match the site and fit on two pages (after `build`) |
+| `lighthouse`          | Lighthouse CI with the budgets in `lighthouserc.json` (after `build`)                          |
+| `metrics:pull`        | Update `/metrics` from the latest green CI run on `main` (needs `gh`)                          |
 
 ## Deployment (Vercel)
 
@@ -174,10 +174,11 @@ Pull requests get preview deployments. The `target` branch is deployed as a prot
 | `pnpm install` fails with `ERR_PNPM_UNSUPPORTED_ENGINE`     | Wrong Node.js major: `nvm use` (Node.js 24), then install again                                                                                    |
 | `pnpm: command not found`, or a different pnpm version runs | `corepack enable`, then open a new terminal; `pnpm -v` should print `12.14.0`                                                                      |
 | Port 3000 is taken                                          | `pnpm --filter web dev --port 3001`                                                                                                                |
-| `e2e`, `cv:*` or `lighthouse` cannot start the server       | Ports 3100, 3400 and 3500 must be free; stop a `start` you left running on them                                                                    |
+| `e2e`, `cv:*` or `lighthouse` cannot start the server       | Ports 3100, 3400 and 3500 must be free; stop a `start` you left running on them, or move the CV scripts with `CV_PDF_PORT=3401`                    |
 | `cv:pdf` or `cv:check` says "No production build found"     | Run `pnpm build` first                                                                                                                             |
 | The browser tests cannot find a browser                     | `pnpm --filter web exec playwright install chromium`, or set `CHROME_PATH`                                                                         |
 | `cv:check` fails after a content change                     | Regenerate and commit the PDFs: `pnpm build && pnpm --filter web cv:pdf`                                                                           |
+| `cv:pdf` or `cv:check` says a CV is longer than two pages   | Shorten the content in `apps/web/src/content/cv.ts` (in every language), then regenerate the PDFs                                                  |
 | axe reports `link-in-text-block`                            | A link inside running text must not rely on color alone (WCAG 1.4.1): keep it underlined                                                           |
 | A machine with little memory kills the run (exit code 137)  | Run fewer tasks at once: `pnpm turbo run lint typecheck test build --concurrency=2`                                                                |
 | A Vercel preview opens a Vercel sign-in page                | Previews have Deployment Protection: sign in with an account on the team, or check the change locally with `pnpm build && pnpm --filter web start` |
@@ -221,7 +222,7 @@ The site uses [Sen UI](https://www.npmjs.com/package/@ductmofficial/sen-ui) and 
 pnpm build && pnpm --filter web cv:pdf     # regenerate after changing CV content
 ```
 
-CI runs `cv:check`, which fails when the committed PDFs no longer match the site (text comparison).
+CI runs `cv:check`, which fails when the committed PDFs no longer match the site (text comparison) or run past two pages. `cv:pdf` reports the page count of each PDF and fails on the same limit.
 
 ## Metrics
 

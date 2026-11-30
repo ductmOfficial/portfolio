@@ -10,7 +10,7 @@ const T = "target" as const;
 const cvInput = {
   name: "Duc Tran",
   headline: {
-    verified: "Senior Front-end Engineer | React · TypeScript | Logistics & Data-heavy Platforms",
+    verified: "Senior Front-end Engineer | React · TypeScript · Next.js · PostgreSQL",
     target:
       "Senior Front-end Engineer | React · TypeScript · React Native | Logistics & Data-heavy Platforms",
   },
@@ -26,9 +26,9 @@ const cvInput = {
   },
   summary: {
     verified: {
-      en: "Senior Front-end Engineer with 10+ years of experience building web applications with React, Vue.js, and TypeScript, including experience as Technical Leader of a 10-person front-end team. Specialized in data-heavy logistics platforms: top contributor to an enterprise warehouse management system used by clients such as Siemens across Germany, Singapore, Mexico, and Brazil, and builder of a multi-tenant, white-labelled warehouse platform from scratch with React 19 and TanStack Query. Skilled at front-end architecture, dashboard frameworks, and performance optimization, with experience mentoring developers and working directly with international clients.",
-      de: "Senior Frontend Engineer mit über 10 Jahren Erfahrung in der Entwicklung von Webanwendungen mit React, Vue.js und TypeScript, darunter als Technical Leader eines 10-köpfigen Frontend-Teams. Spezialisiert auf datenintensive Logistikplattformen: Top-Contributor eines Enterprise-Lagerverwaltungssystems, das Kunden wie Siemens in Deutschland, Singapur, Mexiko und Brasilien einsetzen, und Entwickler einer mandantenfähigen White-Label-Lagerplattform, von Grund auf mit React 19 und TanStack Query gebaut. Stark in Frontend-Architektur, Dashboard-Frameworks und Performance-Optimierung, mit Erfahrung im Mentoring von Entwicklern und in der direkten Zusammenarbeit mit internationalen Kunden.",
-      vi: "Senior Front-end Engineer với hơn 10 năm kinh nghiệm xây dựng ứng dụng web bằng React, Vue.js và TypeScript, từng là Technical Leader của team front-end 10 người. Chuyên về các nền tảng logistics nhiều dữ liệu: người đóng góp nhiều nhất cho một hệ thống quản lý kho cấp doanh nghiệp được các khách hàng như Siemens sử dụng tại Đức, Singapore, Mexico và Brazil, và là người xây dựng từ đầu một nền tảng quản lý kho multi-tenant, white-label với React 19 và TanStack Query. Thế mạnh về kiến trúc front-end, framework dashboard và tối ưu hiệu năng, có kinh nghiệm kèm cặp developer và làm việc trực tiếp với khách hàng quốc tế.",
+      en: "Senior Front-end Engineer with 10+ years of experience building web applications with React, Vue.js, and TypeScript, including experience as Technical Leader of a 10-person front-end team. Specialized in data-heavy logistics platforms: top contributor to an enterprise warehouse management system used by clients such as Siemens across Germany, Singapore, Mexico, and Brazil, and builder of a multi-tenant, white-labelled warehouse platform from scratch with React 19 and TanStack Query. Also builds full-stack apps with Next.js and PostgreSQL, and accessible, tested UI components published on npm. Experienced in mentoring developers and working directly with international clients.",
+      de: "Senior Frontend Engineer mit über 10 Jahren Erfahrung in der Entwicklung von Webanwendungen mit React, Vue.js und TypeScript, darunter als Technical Leader eines 10-köpfigen Frontend-Teams. Spezialisiert auf datenintensive Logistikplattformen: Top-Contributor eines Enterprise-Lagerverwaltungssystems, das Kunden wie Siemens in Deutschland, Singapur, Mexiko und Brasilien einsetzen, und Entwickler einer mandantenfähigen White-Label-Lagerplattform, von Grund auf mit React 19 und TanStack Query gebaut. Entwickelt außerdem Full-Stack-Apps mit Next.js und PostgreSQL sowie barrierefreie, getestete UI-Komponenten, veröffentlicht auf npm. Erfahrung im Mentoring von Entwicklern und in der direkten Zusammenarbeit mit internationalen Kunden.",
+      vi: "Senior Front-end Engineer với hơn 10 năm kinh nghiệm xây dựng ứng dụng web bằng React, Vue.js và TypeScript, từng là Technical Leader của team front-end 10 người. Chuyên về các nền tảng logistics nhiều dữ liệu: người đóng góp nhiều nhất cho một hệ thống quản lý kho cấp doanh nghiệp được các khách hàng như Siemens sử dụng tại Đức, Singapore, Mexico và Brazil, và là người xây dựng từ đầu một nền tảng quản lý kho multi-tenant, white-label với React 19 và TanStack Query. Ngoài ra xây dựng ứng dụng full-stack với Next.js và PostgreSQL, cùng các component UI có accessibility và kiểm thử, phát hành trên npm. Có kinh nghiệm kèm cặp developer và làm việc trực tiếp với khách hàng quốc tế.",
     },
     target:
       "Senior Front-end Engineer with 10+ years of experience building web applications with React, Vue.js, and TypeScript, including experience as Technical Leader of a 10-person front-end team. Specialized in data-heavy logistics platforms: top contributor to an enterprise warehouse management system used by clients such as Siemens across Germany, Singapore, Mexico, and Brazil, and builder of a multi-tenant, white-labelled warehouse platform from scratch with React 19 and TanStack Query. Extends front-end expertise to full-stack development with Next.js, Node.js, and PostgreSQL, and to mobile with React Native. IAAP-certified accessibility specialist who builds accessible, well-tested design systems and products.",
@@ -108,7 +108,7 @@ const cvInput = {
         {
           text: {
             en: "Designed the multi-tenant architecture: per-warehouse API host resolution at runtime, warehouse-aware routing with seamless switching, and route- and component-level access control derived from a single route map.",
-            de: "Mandantenfähige Architektur entworfen: Auflösung des API-Hosts pro Lager zur Laufzeit, lagerbezogenes Routing mit nahtlosem Wechsel sowie Zugriffskontrolle auf Routen- und Komponentenebene, abgeleitet aus einer einzigen Route-Map.",
+            de: "Mandantenfähige Architektur entworfen: API-Host pro Lager zur Laufzeit aufgelöst, lagerbezogenes Routing mit nahtlosem Wechsel und Zugriffskontrolle auf Routen- und Komponentenebene aus einer einzigen Route-Map.",
             vi: "Thiết kế kiến trúc multi-tenant: xác định API host theo từng kho lúc runtime, routing theo kho với khả năng chuyển kho liền mạch, và phân quyền ở cấp route lẫn component suy ra từ một route map duy nhất.",
           },
         },
@@ -122,7 +122,7 @@ const cvInput = {
         {
           text: {
             en: "Built the authentication layer with queued token refresh via Axios interceptors and session-expiry handling, and bulk CSV/XLSX import tools with configurable data mapping and upload progress.",
-            de: "Authentifizierungsschicht mit gebündeltem Token-Refresh über Axios-Interceptors und Behandlung abgelaufener Sitzungen entwickelt, dazu Massenimport-Werkzeuge für CSV/XLSX mit konfigurierbarem Daten-Mapping und Upload-Fortschritt.",
+            de: "Authentifizierungsschicht mit gebündeltem Token-Refresh über Axios-Interceptors und Behandlung abgelaufener Sitzungen entwickelt, dazu CSV/XLSX-Massenimport mit konfigurierbarem Daten-Mapping und Upload-Fortschritt.",
             vi: "Xây dựng lớp xác thực với cơ chế refresh token theo hàng đợi qua Axios interceptor và xử lý hết hạn phiên, cùng công cụ import hàng loạt CSV/XLSX có ánh xạ dữ liệu tuỳ chỉnh và hiển thị tiến trình tải lên.",
           },
         },
@@ -150,7 +150,7 @@ const cvInput = {
         {
           text: {
             en: "Introduced automated testing with Vitest, Testing Library, MSW, and Playwright: 600+ unit tests with 99.6% statement coverage of core logic and 25 end-to-end tests, catching and fixing 12 real bugs, including an open redirect and a CSV injection.",
-            de: "Automatisierte Tests mit Vitest, Testing Library, MSW und Playwright eingeführt: über 600 Unit-Tests mit 99,6 % Anweisungsabdeckung der Kernlogik und 25 End-to-End-Tests; dabei 12 echte Fehler gefunden und behoben, darunter ein Open Redirect und eine CSV-Injection.",
+            de: "Automatisierte Tests mit Vitest, Testing Library, MSW und Playwright eingeführt: über 600 Unit-Tests mit 99,6 % Anweisungsabdeckung der Kernlogik und 25 End-to-End-Tests; 12 echte Fehler behoben, u. a. ein Open Redirect und eine CSV-Injection.",
             vi: "Đưa kiểm thử tự động vào dự án với Vitest, Testing Library, MSW và Playwright: hơn 600 unit test, độ phủ 99,6% câu lệnh ở phần logic cốt lõi và 25 test end-to-end; tìm và sửa 12 lỗi thật, trong đó có lỗ hổng open redirect và CSV injection.",
           },
         },
@@ -202,14 +202,14 @@ const cvInput = {
         {
           text: {
             en: "Delivered client-specific solutions for Siemens (Nuremberg, Singapore), Loxxess, Bewital, and ZooRoyal, rolling out site instances in Germany, Singapore, Mexico, and Brazil with site-specific KPIs, dashboards, and warehouse layouts.",
-            de: "Kundenspezifische Lösungen für Siemens (Nürnberg, Singapur), Loxxess, Bewital und ZooRoyal umgesetzt und Standortinstanzen in Deutschland, Singapur, Mexiko und Brasilien mit standortspezifischen KPIs, Dashboards und Lagerlayouts ausgerollt.",
+            de: "Kundenspezifische Lösungen für Siemens (Nürnberg, Singapur), Loxxess, Bewital und ZooRoyal; Standortinstanzen in Deutschland, Singapur, Mexiko und Brasilien mit eigenen KPIs, Dashboards und Lagerlayouts ausgerollt.",
             vi: "Triển khai giải pháp riêng cho Siemens (Nuremberg, Singapore), Loxxess, Bewital và ZooRoyal, đưa các instance theo địa điểm vào vận hành tại Đức, Singapore, Mexico và Brazil với KPI, dashboard và layout kho riêng cho từng nơi.",
           },
         },
         {
           text: {
             en: "Built a configurable widget and dashboard framework with per-user saved settings, date-range filters, export, sanity checks, and aggregations, powering real-time, daily, and analysis dashboards across all client sites.",
-            de: "Konfigurierbares Widget- und Dashboard-Framework mit benutzerbezogen gespeicherten Einstellungen, Datumsfiltern, Export, Plausibilitätsprüfungen und Aggregationen entwickelt, das Echtzeit-, Tages- und Analyse-Dashboards an allen Kundenstandorten antreibt.",
+            de: "Konfigurierbares Widget- und Dashboard-Framework entwickelt: benutzerbezogene Einstellungen, Datumsfilter, Export, Plausibilitätsprüfungen und Aggregationen für Echtzeit-, Tages- und Analyse-Dashboards aller Standorte.",
             vi: "Xây dựng framework widget và dashboard cấu hình được, lưu thiết lập theo từng người dùng, có bộ lọc khoảng ngày, xuất dữ liệu, kiểm tra tính hợp lệ và tổng hợp, làm nền cho các dashboard thời gian thực, hằng ngày và phân tích tại mọi địa điểm khách hàng.",
           },
         },
@@ -222,9 +222,9 @@ const cvInput = {
         },
         {
           text: {
-            en: "Built operational monitoring and business modules, including Control Tower shipment tracking with SLA timing, Packing Monitor, Trucks on Site, Digital Billing & Price Sheets, and a Ticketing System, plus Leaflet map views, ApexCharts dashboards, and a full-screen slideshow mode for shop-floor displays.",
-            de: "Operative Monitoring- und Geschäftsmodule entwickelt, darunter Control-Tower-Sendungsverfolgung mit SLA-Zeiten, Packing Monitor, Trucks on Site, digitale Abrechnung & Preisblätter und ein Ticketsystem, dazu Leaflet-Kartenansichten, ApexCharts-Dashboards und einen Vollbild-Diashow-Modus für Displays in der Halle.",
-            vi: "Xây dựng các module giám sát vận hành và nghiệp vụ, gồm theo dõi lô hàng Control Tower với thời gian SLA, Packing Monitor, Trucks on Site, Digital Billing & Price Sheets và hệ thống ticket, cùng bản đồ Leaflet, dashboard ApexCharts và chế độ trình chiếu toàn màn hình cho màn hình tại xưởng.",
+            en: "Built operational and business modules (Control Tower shipment tracking with SLA timing, Packing Monitor, Trucks on Site, Digital Billing, Ticketing) with Leaflet maps, ApexCharts dashboards, and a slideshow mode for shop-floor displays.",
+            de: "Operative und Geschäftsmodule entwickelt (Control-Tower-Sendungsverfolgung mit SLA-Zeiten, Packing Monitor, Trucks on Site, digitale Abrechnung, Ticketsystem) mit Leaflet-Karten, ApexCharts-Dashboards und einem Diashow-Modus für Hallendisplays.",
+            vi: "Xây dựng các module vận hành và nghiệp vụ (theo dõi lô hàng Control Tower với thời gian SLA, Packing Monitor, Trucks on Site, Digital Billing, hệ thống ticket) với bản đồ Leaflet, dashboard ApexCharts và chế độ trình chiếu cho màn hình tại xưởng.",
           },
         },
         {
@@ -236,9 +236,9 @@ const cvInput = {
         },
         {
           text: {
-            en: "Improved performance and data handling: lazy-loaded routes and dialogs, virtualized large tables (react-window, react-virtuoso), reduced bundle size, migrated the build to SWC, and evolved server state from SWR to React Query alongside Zustand.",
-            de: "Performance und Datenverarbeitung verbessert: Routen und Dialoge nachgeladen, große Tabellen virtualisiert (react-window, react-virtuoso), Bundle verkleinert, Build auf SWC umgestellt und Server-State von SWR zu React Query neben Zustand weiterentwickelt.",
-            vi: "Cải thiện hiệu năng và xử lý dữ liệu: tải lười route và dialog, ảo hoá bảng lớn (react-window, react-virtuoso), giảm kích thước bundle, chuyển build sang SWC và chuyển server state từ SWR sang React Query, dùng cùng Zustand.",
+            en: "Improved performance: lazy-loaded routes and dialogs, virtualized large tables (react-window, react-virtuoso), moved the build to SWC, and server state from SWR to React Query alongside Zustand.",
+            de: "Performance verbessert: Routen und Dialoge nachgeladen, große Tabellen virtualisiert (react-window, react-virtuoso), Build auf SWC und Server-State von SWR auf React Query neben Zustand umgestellt.",
+            vi: "Cải thiện hiệu năng: tải lười route và dialog, ảo hoá bảng lớn (react-window, react-virtuoso), chuyển build sang SWC và server state từ SWR sang React Query, dùng cùng Zustand.",
           },
         },
       ],
@@ -270,28 +270,28 @@ const cvInput = {
         {
           text: {
             en: "As Technical Leader of the 10-person front-end team, set technical direction across separate projects, ran hiring interviews, established the code review process, estimated project timelines, and mentored 2 developers from junior to mid-level.",
-            de: "Als Technical Leader des 10-köpfigen Frontend-Teams die technische Richtung über mehrere Projekte vorgegeben, Bewerbungsgespräche geführt, den Code-Review-Prozess etabliert, Projektzeitpläne geschätzt und zwei Entwickler vom Junior- zum Mid-Level begleitet.",
+            de: "Als Technical Leader des 10-köpfigen Frontend-Teams die technische Richtung über mehrere Projekte vorgegeben, Bewerbungsgespräche geführt, Code-Reviews etabliert, Zeitpläne geschätzt und zwei Entwickler zum Mid-Level begleitet.",
             vi: "Với vai trò Technical Leader của team front-end 10 người, định hướng kỹ thuật cho nhiều dự án, phỏng vấn tuyển dụng, xây dựng quy trình code review, ước lượng tiến độ dự án và kèm cặp 2 developer từ junior lên mid-level.",
           },
         },
         {
           text: {
-            en: "Worked on 6+ client and internal projects across healthcare, education, public safety, consumer services, and more, using React, Vue.js, Redux, and TypeScript.",
-            de: "An über 6 Kunden- und internen Projekten in Gesundheitswesen, Bildung, öffentlicher Sicherheit, Verbraucherdiensten und weiteren Bereichen mit React, Vue.js, Redux und TypeScript gearbeitet.",
-            vi: "Tham gia hơn 6 dự án khách hàng và nội bộ trong các lĩnh vực y tế, giáo dục, an toàn công cộng, dịch vụ tiêu dùng và nhiều lĩnh vực khác, dùng React, Vue.js, Redux và TypeScript.",
+            en: "Worked on 6+ client and internal projects (healthcare, education, public safety, consumer services) with React, Vue.js, Redux, and TypeScript.",
+            de: "An über 6 Kunden- und internen Projekten (Gesundheitswesen, Bildung, öffentliche Sicherheit, Verbraucherdienste) mit React, Vue.js, Redux und TypeScript gearbeitet.",
+            vi: "Tham gia hơn 6 dự án khách hàng và nội bộ (y tế, giáo dục, an toàn công cộng, dịch vụ tiêu dùng) với React, Vue.js, Redux và TypeScript.",
           },
         },
         {
           text: {
-            en: "Developed front-end features for Talosix, an AI-powered clinical trial platform for patient recruitment, screening, and research data management, over one year, focusing on its dynamic form builder.",
-            de: "Ein Jahr lang Frontend-Funktionen für Talosix entwickelt, eine KI-gestützte Plattform für klinische Studien (Patientenrekrutierung, Screening, Verwaltung von Forschungsdaten), mit Schwerpunkt auf dem dynamischen Formular-Builder.",
-            vi: "Phát triển tính năng front-end trong một năm cho Talosix, nền tảng thử nghiệm lâm sàng ứng dụng AI cho tuyển chọn, sàng lọc bệnh nhân và quản lý dữ liệu nghiên cứu, tập trung vào trình tạo form động.",
+            en: "Developed front-end features for Talosix, an AI-powered clinical trial platform, for one year, focusing on its dynamic form builder.",
+            de: "Ein Jahr lang Frontend-Funktionen für Talosix entwickelt, eine KI-gestützte Plattform für klinische Studien, mit Schwerpunkt auf dem dynamischen Formular-Builder.",
+            vi: "Phát triển tính năng front-end trong một năm cho Talosix, nền tảng thử nghiệm lâm sàng ứng dụng AI, tập trung vào trình tạo form động.",
           },
         },
         {
           text: {
             en: "Built modules for LinkIt!, a K-12 assessment and analytics platform (test taking, grading, administration), and built Canari, an on-demand cleaning booking platform, from scratch, handing it over within 6 months.",
-            de: "Module für LinkIt! entwickelt, eine Prüfungs- und Analyseplattform im K-12-Bereich (Testdurchführung, Bewertung, Administration), und Canari, eine Buchungsplattform für Reinigungsdienste auf Abruf, von Grund auf entwickelt und innerhalb von 6 Monaten übergeben.",
+            de: "Module für LinkIt! (Prüfungs- und Analyseplattform für Schulen) entwickelt und Canari, eine Buchungsplattform für Reinigungsdienste, von Grund auf gebaut und in 6 Monaten übergeben.",
             vi: "Xây dựng các module cho LinkIt!, nền tảng kiểm tra và phân tích dữ liệu cho giáo dục phổ thông (làm bài, chấm điểm, quản trị), và xây dựng từ đầu Canari, nền tảng đặt dịch vụ dọn dẹp theo yêu cầu, bàn giao trong 6 tháng.",
           },
         },
@@ -405,14 +405,38 @@ const cvInput = {
       ],
     },
     {
+      id: "notch",
+      name: "Notch",
+      kicker: {
+        en: "Full-stack · side project",
+        de: "Full-Stack · eigenes Projekt",
+        vi: "Full-stack · dự án cá nhân",
+      },
+      cv: true,
+      url: "https://notch-tmd.vercel.app",
+      repo: "https://github.com/ductmOfficial/notch",
+      description: {
+        en: "Family health records app: Next.js 16 (App Router), PostgreSQL on Neon with Drizzle, Better Auth and Resend; owner, editor and viewer roles, an installable PWA, a demo mode, and end-to-end tests with Playwright and axe.",
+        de: "App für Gesundheitsakten der Familie: Next.js 16 (App Router), PostgreSQL auf Neon mit Drizzle, Better Auth und Resend; Rollen für Inhaber, Bearbeiter und Leser, installierbare PWA, Demomodus und End-to-End-Tests mit Playwright und axe.",
+        vi: "Ứng dụng sổ sức khoẻ gia đình: Next.js 16 (App Router), PostgreSQL trên Neon với Drizzle, Better Auth và Resend; vai trò chủ sở hữu, người sửa và người xem, PWA cài được, chế độ demo và test end-to-end với Playwright và axe.",
+      },
+      metric: "Next.js · PostgreSQL",
+      stack: ["Next.js", "PostgreSQL", "Drizzle", "Better Auth", "Playwright"],
+    },
+    {
       id: "sen-ui",
       name: "Sen UI",
       kicker: "Open source · npm",
-      status: T,
+      cv: true,
+      url: "https://ductmofficial.github.io/sen-ui",
       repo: "https://github.com/ductmOfficial/sen-ui",
-      description:
-        "Open-source React component library with [8] accessible components and a virtualized DataTable that follows the ARIA grid pattern (WCAG 2.2 AA), built with TypeScript and documented in Storybook. [X] weekly npm downloads.",
-      stack: ["React", "TypeScript", "Storybook"],
+      description: {
+        en: "Open-source React component library: 8 accessible components, partly built on React Aria, and a virtualized DataTable that follows the ARIA grid pattern. 137 unit tests and 46 story tests with axe, a public Storybook, and releases to npm with Changesets.",
+        de: "Open-Source-Komponentenbibliothek für React: 8 barrierefreie Komponenten, teils auf React Aria, und eine virtualisierte DataTable nach dem ARIA-Grid-Muster; 137 Unit- und 46 Story-Tests mit axe, öffentliches Storybook, npm-Releases mit Changesets.",
+        vi: "Thư viện component React mã nguồn mở: 8 component có accessibility, một phần dựng trên React Aria, và DataTable ảo hoá theo mẫu ARIA grid. 137 unit test và 46 story test có axe, Storybook công khai, phát hành lên npm bằng Changesets.",
+      },
+      metric: "npm · 0.5.0",
+      stack: ["React", "TypeScript", "React Aria", "Storybook"],
     },
     {
       id: "bandup",
@@ -447,7 +471,6 @@ const cvInput = {
         { name: "React Router" },
         { name: "Next.js" },
         { name: "Vue.js" },
-        { name: "Next.js App Router", status: T },
         { name: "React Native", status: T },
         { name: "Expo", status: T },
       ],
@@ -464,7 +487,6 @@ const cvInput = {
         { name: "react-window", match: ["react-window", "react-virtuoso"] },
         { name: "i18next" },
         { name: "Azure AD (MSAL)", match: ["MSAL"] },
-        { name: "Storybook", status: T },
       ],
     },
     {
@@ -502,11 +524,11 @@ const cvInput = {
         },
         {
           name: {
-            en: "Accessibility (WCAG)",
-            de: "Barrierefreiheit (WCAG)",
-            vi: "Accessibility (WCAG)",
+            en: "Accessibility (WCAG 2.2 AA)",
+            de: "Barrierefreiheit (WCAG 2.2 AA)",
+            vi: "Accessibility (WCAG 2.2 AA)",
           },
-          status: T,
+          match: ["accessible", "axe", "ARIA"],
         },
       ],
     },
@@ -519,13 +541,22 @@ const cvInput = {
         { name: "MSW" },
         { name: "Playwright" },
         { name: "axe" },
+        { name: "Storybook" },
       ],
     },
     {
       id: "backend",
       name: { en: "Back-end & tooling", de: "Backend & Tooling", vi: "Back-end & công cụ" },
-      status: T,
-      items: [{ name: "Node.js" }, { name: "PostgreSQL" }, { name: "Turborepo" }],
+      items: [
+        { name: "Next.js App Router", match: ["App Router"] },
+        { name: "Node.js" },
+        { name: "PostgreSQL" },
+        { name: "Drizzle" },
+        { name: "Zod" },
+        { name: "Better Auth" },
+        { name: "Turborepo" },
+        { name: "Changesets" },
+      ],
     },
   ],
   education: [

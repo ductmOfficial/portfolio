@@ -93,6 +93,7 @@ export const de: Messages = {
     download: "PDF herunterladen",
     print: "Drucken",
     experience: "Berufserfahrung",
+    projects: "Ausgewählte Projekte",
     skills: "Kenntnisse",
   },
   metrics: {

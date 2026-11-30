@@ -92,6 +92,7 @@ export const vi: Messages = {
     download: "Tải PDF",
     print: "In",
     experience: "Kinh nghiệm",
+    projects: "Dự án tiêu biểu",
     skills: "Kỹ năng",
   },
   metrics: {

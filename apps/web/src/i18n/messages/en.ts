@@ -85,6 +85,7 @@ export const en = {
     download: "Download PDF",
     print: "Print",
     experience: "Experience",
+    projects: "Selected projects",
     skills: "Skills",
   },
   metrics: {

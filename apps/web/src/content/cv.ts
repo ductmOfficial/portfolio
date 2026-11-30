@@ -20,9 +20,9 @@ const cvInput = {
     vi: "TP. Hồ Chí Minh, Việt Nam",
   },
   availability: {
-    en: "Open to relocation",
-    de: "Umzugsbereit",
-    vi: "Sẵn sàng chuyển nơi làm việc",
+    en: "Open to on-site, hybrid or remote roles",
+    de: "Offen für Rollen vor Ort, hybrid oder remote",
+    vi: "Sẵn sàng làm tại văn phòng, hybrid hoặc từ xa",
   },
   summary: {
     verified: {
@@ -38,14 +38,13 @@ const cvInput = {
     { kind: "phone", value: "+84 (79) 582 5129", href: "tel:+84795825129" },
     {
       kind: "linkedin",
-      value: "duc-tran-183a56220",
+      value: "linkedin.com/in/duc-tran-183a56220",
       href: "https://www.linkedin.com/in/duc-tran-183a56220",
     },
     {
       kind: "github",
       value: "github.com/ductmOfficial",
       href: "https://github.com/ductmOfficial",
-      status: T,
     },
     { kind: "website", value: "ductran.vercel.app", href: "https://ductran.vercel.app" },
   ],
@@ -552,9 +551,9 @@ const cvInput = {
       name: { en: "English", de: "Englisch", vi: "Tiếng Anh" },
       level: {
         verified: {
-          en: "Limited working proficiency",
-          de: "Grundkenntnisse für den Beruf",
-          vi: "Giao tiếp công việc cơ bản",
+          en: "Working proficiency: daily written communication with German clients since 2021",
+          de: "Berufliche Kenntnisse: tägliche schriftliche Kommunikation mit deutschen Kunden seit 2021",
+          vi: "Dùng trong công việc: trao đổi bằng văn bản hằng ngày với khách hàng Đức từ 2021",
         },
         target: {
           en: "Professional working proficiency (IELTS [7.0])",

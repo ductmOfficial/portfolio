@@ -128,7 +128,7 @@ export const vi: Messages = {
   contact: {
     kicker: "Liên hệ",
     title: "Cùng trao đổi nhé.",
-    text: "Sẵn sàng cho vị trí Senior Front-end, làm từ xa hoặc chuyển nơi làm việc.",
+    text: "Sẵn sàng cho vị trí Senior Front-end tại TP. Hồ Chí Minh hoặc làm từ xa.",
   },
   preview: {
     banner:

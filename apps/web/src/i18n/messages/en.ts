@@ -121,7 +121,7 @@ export const en = {
   contact: {
     kicker: "Contact",
     title: "Let’s talk.",
-    text: "Open to senior front-end roles, remote or with relocation.",
+    text: "Open to senior front-end roles in Ho Chi Minh City or remote.",
   },
   preview: {
     banner:

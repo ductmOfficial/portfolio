@@ -4,7 +4,11 @@ import type { Project } from "@/content/schema";
 import { tx } from "@/lib/text";
 import { TargetBadge } from "./target-badge";
 
-/** Case-study card: the whole card is one link target via the heading link's stretched hit area. */
+/**
+ * Project card: the whole card is one link target via the heading link's stretched hit area.
+ * It opens the case study, else the live app, else the repository; a project with both an app
+ * and a repository also gets its own source link, raised above the stretched area.
+ */
 export function ProjectCard({
   p,
   t,
@@ -16,7 +20,8 @@ export function ProjectCard({
   locale: Locale;
   index?: number;
 }) {
-  const href = p.caseStudy ? `/${locale}/work/${p.id}` : (p.repo ?? p.url);
+  const href = p.caseStudy ? `/${locale}/work/${p.id}` : (p.url ?? p.repo);
+  const sourceLink = !p.caseStudy && p.url && p.repo ? p.repo : undefined;
   // The wrapper carries the entrance motion so the card's own hover lift keeps its own timing.
   return (
     <div data-reveal="" style={{ "--i": index } as React.CSSProperties} className="flex">
@@ -51,6 +56,22 @@ export function ProjectCard({
           <span aria-hidden="true" className="text-[15px] font-medium text-accent">
             {t.cases.read} <span className="nudge">→</span>
           </span>
+        )}
+        {!p.caseStudy && href && (
+          <div className="flex flex-wrap gap-x-6 gap-y-1 text-[15px] font-medium">
+            <span aria-hidden="true" className="text-accent">
+              {p.url ? (p.urlLabel ? tx(p.urlLabel, locale) : t.work.live) : t.work.repo} ↗
+            </span>
+            {sourceLink && (
+              <a
+                href={sourceLink}
+                aria-label={`${t.work.repo}: ${p.name}`}
+                className="relative z-10 text-accent hover:text-ink"
+              >
+                {t.work.repo} <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
         )}
       </article>
     </div>

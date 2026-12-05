@@ -1,7 +1,7 @@
 {
   "source": "ci",
-  "measuredAt": "2026-11-30T13:30:02.134Z",
-  "commit": "a89b8be",
+  "measuredAt": "2026-12-05T07:29:26.926Z",
+  "commit": "3648292",
   "lighthouse": [
     {
       "path": "/en",
@@ -9,11 +9,11 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 766,
-      "tbtMs": 62,
+      "lcpMs": 764,
+      "tbtMs": 49,
       "cls": 0,
       "scriptKb": 172,
-      "totalKb": 368
+      "totalKb": 376
     },
     {
       "path": "/en/work/multi-tenant-wms",
@@ -21,11 +21,11 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 759,
-      "tbtMs": 17,
+      "lcpMs": 766,
+      "tbtMs": 52,
       "cls": 0,
       "scriptKb": 177,
-      "totalKb": 373
+      "totalKb": 377
     },
     {
       "path": "/de/experience",
@@ -33,11 +33,11 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 760,
-      "tbtMs": 18,
+      "lcpMs": 765,
+      "tbtMs": 47,
       "cls": 0,
       "scriptKb": 171,
-      "totalKb": 360
+      "totalKb": 362
     },
     {
       "path": "/vi/skills",
@@ -45,11 +45,11 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 757,
-      "tbtMs": 19,
+      "lcpMs": 765,
+      "tbtMs": 47,
       "cls": 0,
       "scriptKb": 177,
-      "totalKb": 415
+      "totalKb": 427
     },
     {
       "path": "/en/cv",
@@ -57,11 +57,11 @@
       "accessibility": 100,
       "bestPractices": 100,
       "seo": 100,
-      "lcpMs": 757,
-      "tbtMs": 18,
+      "lcpMs": 765,
+      "tbtMs": 45,
       "cls": 0,
       "scriptKb": 172,
-      "totalKb": 369
+      "totalKb": 374
     }
   ],
   "budgets": {
@@ -81,12 +81,12 @@
       "passed": 20
     },
     "e2e": {
-      "total": 150,
-      "passed": 150
+      "total": 174,
+      "passed": 174
     },
     "a11y": {
-      "total": 120,
-      "passed": 120
+      "total": 144,
+      "passed": 144
     }
   }
 }

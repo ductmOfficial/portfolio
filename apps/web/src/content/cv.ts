@@ -466,6 +466,20 @@ const cvInput = {
       stack: ["Next.js", "React 19", "XState", "TanStack Query", "Tailwind CSS"],
     },
     {
+      id: "callmekathy",
+      name: "callmekathy",
+      kicker: { en: "Portfolio site", de: "Portfolio-Website", vi: "Website portfolio" },
+      url: "https://callmekathy.vercel.app",
+      repo: "https://github.com/ductmOfficial/reactjs-portfolio-callmekathy",
+      description: {
+        en: "A one-page portfolio for a test consultant, in English and Vietnamese: experience, skills, certifications and downloadable CVs, with light and dark themes, motion that respects reduced-motion settings, and tests with Playwright, axe and Lighthouse CI.",
+        de: "Ein einseitiges Portfolio für eine Testberaterin, auf Englisch und Vietnamesisch: Erfahrung, Kenntnisse, Zertifikate und Lebensläufe zum Herunterladen, mit hellem und dunklem Theme, Animationen, die reduzierte Bewegung respektieren, und Tests mit Playwright, axe und Lighthouse CI.",
+        vi: "Trang portfolio một trang cho một chuyên viên tư vấn kiểm thử, bằng tiếng Anh và tiếng Việt: kinh nghiệm, kỹ năng, chứng chỉ và CV tải về, có giao diện sáng và tối, hiệu ứng tôn trọng thiết lập giảm chuyển động, kiểm thử bằng Playwright, axe và Lighthouse CI.",
+      },
+      metric: "Vite · Sen UI",
+      stack: ["React 19", "Vite", "TypeScript", "Tailwind CSS", "Sen UI"],
+    },
+    {
       id: "bandup",
       name: "BandUp",
       kicker: "Full-stack",

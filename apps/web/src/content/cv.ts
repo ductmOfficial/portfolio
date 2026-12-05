@@ -452,6 +452,20 @@ const cvInput = {
       stack: ["React", "TypeScript", "React Aria", "Storybook"],
     },
     {
+      id: "song",
+      name: "Sóng",
+      kicker: { en: "Side project", de: "Eigenes Projekt", vi: "Dự án cá nhân" },
+      url: "https://song-tmd.vercel.app",
+      repo: "https://github.com/ductmOfficial/song-player",
+      description: {
+        en: "An independent-music player on the Audius API (full tracks) and the Deezer chart (30-second previews), with an artwork-driven interface in Vietnamese and English, a playback engine built on XState, and an installable PWA.",
+        de: "Ein Player für unabhängige Musik auf Basis der Audius-API (ganze Titel) und der Deezer-Charts (30-Sekunden-Vorschauen), mit einer vom Cover-Artwork geprägten Oberfläche auf Vietnamesisch und Englisch, einer Wiedergabe-Engine auf XState und als installierbare PWA.",
+        vi: "Trình phát nhạc độc lập dùng Audius API (nghe trọn bài) và bảng xếp hạng Deezer (nghe thử 30 giây), giao diện lấy ảnh bìa làm chủ đạo bằng tiếng Việt và tiếng Anh, engine phát nhạc dựng trên XState và cài được như một PWA.",
+      },
+      metric: "Next.js 16 · XState",
+      stack: ["Next.js", "React 19", "XState", "TanStack Query", "Tailwind CSS"],
+    },
+    {
       id: "bandup",
       name: "BandUp",
       kicker: "Full-stack",

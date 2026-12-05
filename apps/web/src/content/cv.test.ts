@@ -21,6 +21,7 @@ describe("selectCv", () => {
       "lumi",
       "notch",
       "sen-ui",
+      "song",
     ]);
     expect(prod.contacts.map((c) => c.kind)).toContain("github");
     expect(prod.certifications).toEqual([]);
